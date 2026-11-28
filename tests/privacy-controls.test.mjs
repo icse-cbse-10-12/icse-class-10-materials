@@ -9,7 +9,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = path => readFileSync(join(root, path), "utf8");
 
 test("consent manager is present on the public, account and admin surfaces", () => {
-  for (const page of ["index.html", "home/index.html", "Materials/index.html", "EduBot/index.html", "Settings/index.html", "StudyTools/index.html", "Privacy/index.html", "faq.html", "blog/index.html", "blog/icse-class-10-date-sheet-2027.html", "blog/icse-class-10-study-plan.html", "blog/how-to-use-icse-masterclass-study-vault.html", "404.html", "login.html", "dashboard.html", "admin-1.html", "privacy-policy.html", "terms-and-conditions.html", "cookie-policy.html", "refund-policy.html"]) {
+  for (const page of ["index.html", "portal.html", "home/index.html", "Materials/index.html", "EduBot/index.html", "Settings/index.html", "StudyTools/index.html", "Privacy/index.html", "faq.html", "blog/index.html", "blog/icse-class-10-date-sheet-2027.html", "blog/icse-class-10-study-plan.html", "blog/how-to-use-icse-masterclass-study-vault.html", "404.html", "login.html", "dashboard.html", "admin-1.html", "privacy-policy.html", "terms-and-conditions.html", "cookie-policy.html", "refund-policy.html"]) {
     assert.ok(read(page).includes("consent-manager.js"), page + " must load the shared consent manager");
   }
 });
@@ -32,7 +32,7 @@ test("necessary storage remains active and optional rejection is explicit", () =
   assert.ok(source.includes('save(false, false, consent?.region || "unknown")'));
   assert.ok(source.includes('category === "necessary"'));
   const policy = read("cookie-policy.html");
-  assert.ok(policy.includes("Rejecting this category leaves the catalogue"));
+  assert.ok(policy.includes("Student sign-in also remains disabled regardless of this preference"));
   assert.ok(policy.includes("Google Sheets"));
 });
 
@@ -46,29 +46,42 @@ test("region preference is self-selected and does not infer location or legal ap
   assert.ok(policy.includes("does not determine whether a law applies"));
 });
 
-test("EduBot displays a separate required pre-send data-use acknowledgement", () => {
-  const html = read("index.html");
-  assert.ok(html.includes('id="edubotDataAcknowledgement"'));
-  assert.ok(html.includes('form="edubotChatForm" type="checkbox" required'));
-  assert.ok(html.includes("recent conversation context (up to 10 messages, including your questions and EduBot replies)"));
-  assert.ok(html.includes("sent to the EduBot API hosted by Vercel and may be processed by Google Gemini or Groq"));
-  assert.ok(html.includes("This acknowledgement is not parental consent."));
-  assert.ok(html.includes("Do not include your name, email, phone number, school details, passwords"));
+test("student account access is guest-only and does not load Firebase Authentication", () => {
+  const login = read("login.html");
+  const portal = read("portal.html");
+  assert.ok(login.includes("Student accounts are temporarily unavailable"));
+  assert.ok(login.includes("Continue as guest"));
+  assert.doesNotMatch(login, /firebase-auth\.js|createUserWithEmailAndPassword|signInWithEmailAndPassword|signInWithPopup|<form id="authForm"/);
+  assert.ok(portal.includes("Guest access is available"));
+  assert.ok(portal.includes("Student account creation and sign-in are temporarily disabled"));
 });
 
-test("EduBot and administrator Supabase are optional external processing", () => {
+test("EduBot is disabled in the student UI and no chat form or AI client is loaded", () => {
+  const html = read("index.html");
+  const loader = read("edubot-loader.js");
+  const worker = read("worker/ai-tutor-worker.js");
+  assert.ok(html.includes('id="eduBotUnavailableNotice"'));
+  assert.ok(html.includes("EduBot is temporarily unavailable"));
+  assert.ok(html.includes("Student questions are not forwarded to Gemini, Groq or the EduBot API"));
+  assert.doesNotMatch(html, /id="edubotChatForm"|id="edubotChatInput"|id="edubotDataAcknowledgement"/);
+  assert.ok(loader.includes("eduBotUnavailableNotice"));
+  assert.doesNotMatch(loader, /import\(.*gemini-ai|fetch\(/);
+  assert.ok(worker.includes("student privacy safeguards"));
+  assert.ok(worker.includes("enabled:false,configured:false"));
+});
+
+test("student AI is described as disabled while optional Supabase remains administrator-only", () => {
   const policy = read("cookie-policy.html");
+  const privacy = read("privacy-policy.html");
   const terms = read("terms-and-conditions.html");
   const consent = read("consent-manager.js");
-  assert.ok(policy.includes("Google Gemini as its primary provider"));
-  assert.ok(policy.includes("Groq as a fallback"));
-  assert.ok(policy.includes("question and recent conversation context"));
-  assert.ok(policy.includes("administrator-only Supabase SDK"));
-  assert.ok(policy.includes("does not currently run an analytics SDK"));
-  assert.ok(terms.includes("EduBot API hosted on Vercel"));
-  assert.ok(terms.includes("Google Gemini or Groq"));
-  assert.ok(consent.includes("Vercel-hosted EduBot API"));
-  assert.ok(consent.includes("Google Gemini or Groq"));
+  assert.ok(policy.includes("HTTP 503 before parsing a student message"));
+  assert.ok(policy.includes("administrator-only Supabase connection"));
+  assert.ok(privacy.includes("Student sign-up and sign-in are currently disabled"));
+  assert.ok(privacy.includes("does not contact Google Gemini or Groq"));
+  assert.ok(terms.includes("EduBot is currently unavailable"));
+  assert.ok(consent.includes("student sign-in or EduBot"));
+  assert.ok(consent.includes("administrator-only Supabase connection"));
 });
 
 test("account deletion function is caller-scoped and requires recent authentication", () => {
@@ -84,12 +97,13 @@ test("account deletion function is caller-scoped and requires recent authenticat
 test("local student-data deletion covers dashboard and Study Tools keys", () => {
   const dashboard = read("student-dashboard.js");
   const tools = read("study-tools.js");
-  const login = read("login.html");
   assert.ok(dashboard.includes("window.clearStudyToolsData()"));
   assert.ok(dashboard.includes('localStorage.removeItem("icseMasterClassStudyToolsV1")'));
   assert.ok(tools.includes("window.clearStudyToolsData = function()"));
-  assert.ok(login.includes('localStorage.removeItem("icseMasterClass.studentDashboard.v1")'));
-  assert.ok(login.includes('localStorage.removeItem("icseMasterClassStudyToolsV1")'));
+  assert.ok(dashboard.includes('const KEY = "icseMasterClass.studentDashboard.v1"'));
+  assert.ok(dashboard.includes("state={version:1,tasks:[],sessions:[],syllabusProgress:{}}"));
+  assert.ok(tools.includes("state = { ...defaults, tasks: [] }"));
+  assert.ok(tools.includes("save();"));
 });
 
 test("legal and backend foundation files exist and refund model is truthful", () => {

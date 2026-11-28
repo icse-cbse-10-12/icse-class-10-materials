@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#F5F1E8">
 <link rel="icon" href="icseYtFavicon.png">
-<meta name="description" content="Sign in or create your ICSE MasterClass student account.">
-<title>Student Sign in | ICSE MasterClass</title>
+<meta name="description" content="Guest access to the ICSE MasterClass Study Vault. Student accounts are temporarily unavailable.">
+<title>Guest Access | ICSE MasterClass</title>
 <style>
 :root{color-scheme:dark;--navy:#071426;--panel:#0c1c31;--amber:#ffb020;--text:#f8fafc;--muted:#a9b8cc;--line:#2b4361;--glow:#f59e0b26}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -77,215 +77,33 @@ button,.btn{min-height:48px;touch-action:manipulation;overflow-wrap:anywhere}
   <div class="lux-login-form-side">
 <a class="brand" href="./" aria-label="ICSE MasterClass home"><img class="brand-mark" src="icseYtLogo.webp" alt=""><span class="brand-name">ICSE <strong>MasterClass</strong><small>CLASS 10 PORTAL · STUDENT SPACE</small></span></a>
 <section class="card" aria-labelledby="title">
-<div class="eyebrow">Your learning space</div>
-<h1 id="title">Welcome back.</h1>
-<p id="intro">Sign in to your student account, or create one to get started.</p>
-<p class="mc-entry-helper" id="entryIntro" hidden>Browse the free ICSE Class 10 materials after signing in, or choose guest access below.</p>
-<div id="formPanel">
-<form id="authForm">
-<div id="nameWrap" class="hidden"><label for="displayName">Your name</label><input id="displayName" name="displayName" autocomplete="name" maxlength="80" placeholder="Student name"></div>
-<label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
-<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Create a strong password" aria-describedby="passwordRules">
-<div id="passwordRules" class="password-rules hidden" aria-live="polite">
-  <p class="rules-title">Make your password stronger</p>
-  <ul>
-    <li id="ruleLength" class="rule"><span class="rule-mark" aria-hidden="true">○</span><span>At least 8 characters</span></li>
-    <li id="ruleUpper" class="rule"><span class="rule-mark" aria-hidden="true">○</span><span>One uppercase letter (A–Z)</span></li>
-    <li id="ruleLower" class="rule"><span class="rule-mark" aria-hidden="true">○</span><span>One lowercase letter (a–z)</span></li>
-    <li id="ruleNumber" class="rule"><span class="rule-mark" aria-hidden="true">○</span><span>One number (0–9)</span></li>
-  </ul>
-  <p id="passwordReady" class="rules-ready" role="status">Complete all requirements to continue.</p>
+<div class="eyebrow">Student accounts paused</div>
+<h1 id="title">Student accounts are temporarily unavailable.</h1>
+<p id="intro">The Study Vault remains available without an account.</p>
+<div class="account" role="status" aria-live="polite">
+  <strong>Why is sign-in paused?</strong>
+  <p>We are keeping student account creation and sign-in disabled while enforceable age-assurance and verifiable parent/guardian-consent safeguards are designed and independently reviewed.</p>
+  <p>This is a safety measure, not a claim that a checkbox or email confirmation is parental consent.</p>
 </div>
-<label id="termsAcknowledgementWrap" class="small hidden" for="termsAcknowledgement" style="display:flex;align-items:flex-start;gap:9px;line-height:1.5;margin:14px 0"><input id="termsAcknowledgement" type="checkbox" style="width:18px;min-width:18px;height:18px;margin:2px 0 0" /> <span>I agree to the <a href="terms-and-conditions.html" target="_blank" rel="noopener noreferrer">Terms and Conditions</a> and acknowledge the <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. This is not parental consent.</span></label>
-<button id="submitBtn" class="primary" type="submit">Sign in</button>
-</form>
-<button id="googleBtn" class="secondary" type="button">Continue with Google</button>
-<div class="divider">OR</div>
-<button id="modeBtn" class="quiet" type="button">New here? Create an account</button>
-<a id="guestEntryLink" class="mc-guest-entry" data-vault-entry href="./?entry=done"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Continue as guest — browse free materials</a>
-<p class="small">By creating an account, use an email address you can access. Firebase may send a verification email.</p>
-</div>
-<div id="signedPanel" class="hidden">
-<div class="account"><strong id="accountName">Signed in</strong><p id="accountEmail" class="small"></p><p id="verifiedStatus" class="small"></p></div>
-<a class="btn primary" data-vault-entry href="./?entry=done">Enter Study Vault <span aria-hidden="true">→</span></a>
-<a class="btn secondary" href="./dashboard.html">Open Student Dashboard <span aria-hidden="true">→</span></a>
-<button id="verifyBtn" class="secondary" type="button">Resend verification email</button>
-<p id="accountDeletionPending" class="small">Online account deletion is not enabled yet. To request Firebase account deletion, contact <a href="mailto:icsemasterclass@gmail.com">icsemasterclass@gmail.com</a>.</p>
-<button id="deleteAccountBtn" class="quiet hidden" type="button">Delete my account</button>
-<button id="logoutBtn" class="quiet" type="button">Sign out</button>
-</div>
-<p id="message" class="message" role="status" aria-live="polite"></p>
+<a class="btn primary" data-vault-entry href="./?entry=done">Continue as guest — browse free materials <span aria-hidden="true">→</span></a>
+<p class="small">No account is required to browse the public catalogue. Study tools that save locally keep data in this browser. Do not enter an email address, phone number or other personal information on this page.</p>
 </section>
 <a class="back" data-vault-entry href="./?entry=done">← Back to Study Vault</a>
 <p class="foot">ICSE MasterClass · Learn with clarity. Practise with purpose.</p>
   </div>
 </main>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, updateProfile, sendEmailVerification, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { firebaseConfig } from "./firebase-config.js";
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const googleProvider = new GoogleAuthProvider();
-// Ensure Google sessions survive navigation back to the Study Vault.
-const authReady = setPersistence(auth, browserLocalPersistence);
-const $ = id => document.getElementById(id);
-let mode = "login";
+<script>
 const entryParams = new URLSearchParams(window.location.search);
-const isHomepageEntry = entryParams.get("entry") === "1";
 const requestedHash = entryParams.get("next") || "";
 const safeHash = requestedHash.length <= 160 && requestedHash.startsWith("#") ? requestedHash : "";
 const vaultDestination = "./?entry=done" + safeHash;
-const markEntryVisited = () => {
+function markEntryVisited() {
   try { sessionStorage.setItem("icseMasterclassEntryShownV1", "yes"); } catch (_) {}
-};
+}
 document.querySelectorAll("[data-vault-entry]").forEach(link => {
   link.href = vaultDestination;
   link.addEventListener("click", markEntryVisited);
 });
-if (isHomepageEntry) document.getElementById("entryIntro").hidden = false;
-const openStudyVault = () => {
-  markEntryVisited();
-  window.location.assign(vaultDestination);
-};
-
-function message(text, kind="") { const el=$("message"); el.textContent=text; el.className="message"+(kind?" "+kind:""); }
-function setMode(next) {
-  mode=next;
-  const signup=mode==="signup";
-  $("title").textContent=signup?"Create your account":"Welcome back.";
-  $("intro").textContent=signup?"Create an account to begin your ICSE MasterClass journey.":isHomepageEntry?"Sign in to continue, or browse our free Class 10 Study Vault as a guest.":"Sign in to your student account, or create one to get started.";
-  $("nameWrap").classList.toggle("hidden",!signup);
-  $("passwordRules").classList.toggle("hidden",!signup);
-  $("termsAcknowledgementWrap").classList.toggle("hidden",!signup);
-  $("termsAcknowledgement").required=signup;
-  $("termsAcknowledgement").checked=false;
-  if (signup) checkPassword($("password").value);
-  $("displayName").required=signup;
-  $("password").autocomplete=signup?"new-password":"current-password";
-  $("submitBtn").textContent=signup?"Create account":"Sign in";
-  $("modeBtn").textContent=signup?"Already have an account? Sign in":"New here? Create an account";
-  message("");
-}
-if (entryParams.get("mode") === "signup") setMode("signup");
-const passwordRequirements = [
-  ["ruleLength", value => value.length >= 8],
-  ["ruleUpper", value => /[A-Z]/.test(value)],
-  ["ruleLower", value => /[a-z]/.test(value)],
-  ["ruleNumber", value => /[0-9]/.test(value)]
-];
-function checkPassword(value) {
-  let passed = 0;
-  for (const [id, test] of passwordRequirements) {
-    const item = $(id);
-    const valid = test(value);
-    item.classList.toggle("met", valid);
-    item.querySelector(".rule-mark").textContent = valid ? "✓" : "○";
-    item.querySelector(".rule-mark").setAttribute("aria-label", valid ? "Met" : "Not met");
-    if (valid) passed++;
-  }
-  const complete = passed === passwordRequirements.length;
-  $("passwordReady").textContent = complete ? "✓ Password meets all requirements." : `${passed} of ${passwordRequirements.length} requirements met.`;
-  $("passwordReady").classList.toggle("complete", complete);
-  return complete;
-}
-$("password").addEventListener("input", () => {
-  if (mode === "signup") checkPassword($("password").value);
-});
-$("modeBtn").addEventListener("click",()=>setMode(mode==="login"?"signup":"login"));
-$("authForm").addEventListener("submit",async event=>{
-  event.preventDefault(); const button=$("submitBtn"); button.disabled=true; message("");
-  const email=$("email").value.trim(); const password=$("password").value;
-  try {
-    await authReady;
-    if(mode==="signup" && !checkPassword(password)) { message("Please meet all password requirements before creating your account.","error"); return; }
-    if(mode==="signup" && !$("termsAcknowledgement").checked) { message("Please agree to the Terms and acknowledge the Privacy Policy before creating an account.","error"); return; }
-    if(mode==="signup") {
-      const name=$("displayName").value.trim();
-      if(!name) throw new Error("Please enter your name.");
-      const credential=await createUserWithEmailAndPassword(auth,email,password);
-      await updateProfile(credential.user,{displayName:name});
-      try { await sendEmailVerification(credential.user); message("Account created! A verification email has been sent. Check your inbox and spam folder.","success"); }
-      catch { message("Account created, but the verification email could not be sent right now. You can retry after signing in.","success"); }
-    } else {
-      await signInWithEmailAndPassword(auth,email,password);
-      message("You are signed in. Welcome back!","success");
-      if(isHomepageEntry) openStudyVault();
-    }
-  } catch(error) { message(friendlyError(error),"error"); }
-  finally { button.disabled=false; }
-});
-$("googleBtn").addEventListener("click",async()=>{
-  const button=$("googleBtn"); button.disabled=true; message("");
-  try {
-    await authReady;
-    const result=await signInWithPopup(auth,googleProvider);
-    if(!result.user) throw new Error("Google did not return a signed-in account.");
-    // Confirm Firebase has a persisted session before changing pages.
-    await result.user.getIdToken();
-    message("Google sign-in successful. Your student account is ready.","success");
-    if(isHomepageEntry) openStudyVault();
-  } catch(error) {
-    console.error("Google sign-in failed:",error?.code||error?.message);
-    message(friendlyError(error),"error");
-  } finally { button.disabled=false; }
-});
-$("logoutBtn").addEventListener("click",async()=>{try{await signOut(auth);message("You have signed out.","success");}catch(error){message(friendlyError(error),"error");}});
-$("verifyBtn").addEventListener("click",async()=>{try{if(auth.currentUser){await sendEmailVerification(auth.currentUser);message("Verification email sent. Check your inbox and spam folder.","success");}}catch(error){message(friendlyError(error),"error");}});
-$("deleteAccountBtn").addEventListener("click",async()=>{
-  const user=auth.currentUser;
-  if(!user){message("Sign in again before requesting account deletion.","error");return;}
-  if(firebaseConfig.accountDeletionAvailable!==true){message("Online account deletion is not enabled yet. Contact support for a verified deletion request.","error");return;}
-  if(!window.confirm("Permanently delete your Firebase student account? This cannot be undone. Study data saved in this browser will also be cleared after the server confirms deletion."))return;
-  const button=$("deleteAccountBtn");button.disabled=true;message("Requesting account deletion…");
-  try{
-    const {getFunctions,httpsCallable}=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js");
-    const removeAccount=httpsCallable(getFunctions(app,"asia-south1"),"deleteMyAccount");
-    const response=await removeAccount({});
-    if(response?.data?.deleted!==true)throw new Error("The server did not confirm account deletion.");
-    let localCleared=true;
-    try{localStorage.removeItem("icseMasterClass.studentDashboard.v1");localStorage.removeItem("icseMasterClassStudyToolsV1");}catch(_){localCleared=false;}
-    try{await signOut(auth);}catch(_){}
-    message(localCleared?"Your Firebase account was deleted. Student study data saved in this browser was also cleared.":"Your Firebase account was deleted, but this browser could not clear local study data. Clear site data in browser settings.","success");
-  }catch(error){
-    const detail=error?.code==="functions/failed-precondition"?"For security, sign out and sign in again, then retry within five minutes.":(error?.message||"Please contact support.");
-    message("Account deletion was not confirmed. "+detail,"error");
-  }finally{button.disabled=false;}
-});
-onAuthStateChanged(auth,user=>{
-  const signed=!!user;
-  $("formPanel").classList.toggle("hidden",signed);
-  $("signedPanel").classList.toggle("hidden",!signed);
-  if(signed){
-    $("title").textContent="You're signed in.";
-    $("intro").textContent="Your account is connected to Firebase Authentication.";
-    $("accountName").textContent=user.displayName||"ICSE MasterClass student";
-    $("accountEmail").textContent=user.email||"Signed in with a provider";
-    $("verifiedStatus").textContent=user.email? (user.emailVerified?"Email verified ✓":"Email not verified yet. Check your inbox.") :"Google account";
-    $("verifyBtn").classList.toggle("hidden",!user.email||user.emailVerified);
-    $("deleteAccountBtn").classList.toggle("hidden",firebaseConfig.accountDeletionAvailable!==true);
-    $("accountDeletionPending").classList.toggle("hidden",firebaseConfig.accountDeletionAvailable===true);
-  } else setMode(mode);
-});
-function friendlyError(error) {
-  const codes={
-    "auth/email-already-in-use":"This email already has an account. Try signing in instead.",
-    "auth/invalid-email":"Please enter a valid email address.",
-    "auth/weak-password":"Choose a stronger password with at least 6 characters.",
-    "auth/invalid-credential":"Email or password is incorrect. Please check and try again.",
-    "auth/user-disabled":"This account has been disabled. Contact support.",
-    "auth/popup-closed-by-user":"Google sign-in was closed before finishing.",
-    "auth/popup-blocked":"Your browser blocked the sign-in popup. Allow popups and try again.",
-    "auth/account-exists-with-different-credential":"This Google email already has an account using another sign-in method. Sign in using that method first.",
-    "auth/invalid-persistence-type":"Your browser cannot save a sign-in session. Try Chrome or another supported browser.",
-    "auth/operation-not-allowed":"This sign-in method is not enabled in Firebase Authentication.",
-    "auth/unauthorized-domain":"This website domain is not authorised in Firebase Authentication. Add your GitHub Pages domain in Firebase Console → Authentication → Settings → Authorized domains.",
-    "auth/network-request-failed":"Network problem. Check your internet connection and try again.",
-    "auth/too-many-requests":"Too many attempts. Wait a little and try again."
-  };
-  return codes[error?.code]||"Could not complete sign-in: "+(error?.message||"Please try again.");
-}
 </script>
 
 <style id="mobile-login-override">

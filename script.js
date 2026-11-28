@@ -827,15 +827,10 @@ function clearSearchAndFilters() {
 }
 
 function askEduBotAboutSearch() {
-  const query = (document.getElementById("searchInput")?.value || document.getElementById("globalSearchInput")?.value || "").trim();
-  const input = document.getElementById("edubotChatInput");
-  if (input) input.value = query
-    ? "Please explain \"" + query + "\" at ICSE Class 10 level, with key concepts and a short example."
-    : "Please help me understand an ICSE Class 10 topic.";
-  if (typeof window.toggleEduBot === "function") {
-    window.toggleEduBot(true);
-  } else {
-    document.getElementById("eduBotAssistant")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (typeof window.toggleEduBot === "function") window.toggleEduBot(true);
+  else {
+    const notice = document.getElementById("eduBotUnavailableNotice");
+    if (notice) { notice.hidden = false; notice.scrollIntoView({ block: "start" }); }
   }
 }
 
@@ -1180,7 +1175,7 @@ function renderGrid(data, appendFrom = 0) {
       '<p>' + (query ? 'No resource matched “' + safeQuery + '” with the current filters.' : 'No materials match the selected filters.') + '</p>' +
       '<div class="study-desk-search-empty-actions">' +
       '<button type="button" onclick="clearSearchAndFilters()">Clear search &amp; filters</button>' +
-      (query ? '<button type="button" class="secondary" onclick="askEduBotAboutSearch()">Ask EduBot about this topic</button>' : '') +
+      (query ? '<button type="button" class="secondary" onclick="askEduBotAboutSearch()">EduBot temporarily unavailable</button>' : '') +
       '</div></section>';
     return;
   }

@@ -33,15 +33,13 @@ test("hidden UI state is authoritative for PWA notices, saved count and the mate
   assert.match(js, /detailView.*setAttribute\(\"hidden\"/s);
 });
 
-test("EduBot privacy notice remains readable before acknowledgement and collapses after checking", () => {
+test("EduBot notice is accessible and its controller never loads the AI client", () => {
   const html = read("index.html"), loader = read("edubot-loader.js");
-  assert.match(html, /<details id="edubotPrivacyNotice"[^>]*open/);
-  assert.match(html, /<summary id="edubotPrivacySummary">Privacy &amp; AI notice/);
-  assert.ok(html.includes("recent conversation context (up to 10 messages, including your questions and EduBot replies)"));
-  assert.ok(html.includes("This acknowledgement is not parental consent."));
-  assert.match(html, /id="edubotDataAcknowledgement"[^>]*required/);
-  assert.match(loader, /edubotDataAcknowledgement/);
-  assert.match(loader, /privacyNotice\.open = !acknowledgement\.checked/);
+  assert.match(html, /id="eduBotUnavailableNotice"[^>]*hidden/);
+  assert.ok(html.includes("EduBot is temporarily unavailable"));
+  assert.ok(html.includes("verifiable parent/guardian-consent safeguards"));
+  assert.ok(loader.includes("function toggleEduBot(open)"));
+  assert.doesNotMatch(loader, /gemini-ai\.js|fetch\(/);
 });
 
 test("shared material routes accept both legacy material and id query parameters", () => {

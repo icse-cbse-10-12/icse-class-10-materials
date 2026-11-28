@@ -1,5 +1,5 @@
-// Previous caches: icse-masterclass-v1.22.0-six-routes, icse-masterclass-v1.21.0-ux-polish and icse-masterclass-v1.16.0-edubot-api
-const CACHE_NAME = "icse-masterclass-v1.23.0-six-routes";
+// Previous caches: icse-masterclass-v1.23.0-six-routes, icse-masterclass-v1.22.0-six-routes and icse-masterclass-v1.21.0-ux-polish
+const CACHE_NAME = "icse-masterclass-v1.24.0-student-privacy";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -50,7 +50,7 @@ const APP_SHELL = [
   "./study-tools.js",
   "./student-dashboard.js",
   "./syllabus-tracker.js",
-  "./edubot-loader.js?v=2",
+  "./edubot-loader.js?v=3",
   "./manifest.json",
   "./luxury-book.svg",
   "./icseYtLogo.webp",
