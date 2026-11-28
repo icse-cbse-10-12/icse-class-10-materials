@@ -207,3 +207,12 @@ test("embedded catalogue wrapper preserves theme-owned text colours", () => {
   assert.match(source, /body\[data-site-mode="light"\]\{background:#ede9df!important;color:#282a27!important\}/);
   assert.doesNotMatch(source, /#mainContent\{[^}]*color:/);
 });
+
+
+test("runtime and build-time deduplication preserve distinct source URLs", () => {
+  const runtime = read("script.js");
+  const builder = read("scripts/build-catalog.mjs");
+  assert.ok(runtime.includes("Compare the complete published row, including every source URL."));
+  assert.ok(runtime.includes("const identity = fields.map(key => [key, String(item[key] ?? \"\").trim()]);"));
+  assert.ok(builder.includes("const identity = CATALOG_FIELDS.map(field => [field, clean(item[field])])"));
+});
