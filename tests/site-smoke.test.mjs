@@ -423,20 +423,6 @@ test("student account and AI processing are disabled at both the public UI and s
 });
 
 
-test("student account and AI processing are disabled at both the public UI and shared API boundary", () => {
-  const login = read("login.html");
-  const loader = read("edubot-loader.js");
-  const html = read("index.html");
-  const worker = read("worker/ai-tutor-worker.js");
-  assert.ok(login.includes("Continue as guest"));
-  assert.doesNotMatch(login, /firebase-auth\.js|createUserWithEmailAndPassword|signInWithEmailAndPassword/);
-  assert.ok(html.includes("eduBotUnavailableNotice"));
-  assert.ok(loader.includes("eduBotUnavailableNotice"));
-  assert.doesNotMatch(loader, /gemini-ai\.js|fetch\(/);
-  assert.ok(worker.includes("student privacy safeguards"));
-  assert.ok(read("privacy-policy.html").includes("Student sign-up and sign-in are currently disabled"));
-});
-
 test("external resource links show a clear source notice and generic open action", () => {
   const script = read("script.js");
   assert.ok(script.includes("External resource"));
