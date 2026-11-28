@@ -12,7 +12,7 @@ test("catalogue cards clean filenames, collapse broad subject lists and omit unk
     Category: "Question Banks",
     Format: "PDF"
   });
-  assert.match(card, /Chemistry most likely ICSE question Bank/);
+  assert.match(card, /Chemistry Most Likely ICSE Question Bank/);
   assert.doesNotMatch(card, /\.PDF|CHEMISTRY_most_likely/);
   assert.match(card, /All Subjects \(4\)/);
   assert.doesNotMatch(card, /Size not listed/);

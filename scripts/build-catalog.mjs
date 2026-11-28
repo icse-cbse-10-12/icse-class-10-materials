@@ -34,6 +34,28 @@ export function parseCSV(input) {
 
 const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 const clean = value => String(value ?? "").trim();
+export function formatMaterialTitle(value) {
+  const title=clean(value).replace(/\.(?:pdf|docx?|pptx?|xlsx?|csv|zip|rar)$/i,"").replace(/\s*\(\s*\d{1,2}\s*\)$/,"" ).replace(/_+/g," ").replace(/(?<!\d)-|-(?!\d)/g," ").replace(/\s+/g," ").replace(/\s*\(\s*(\d{4})\s*\)/g," ($1)").replace(/\bdtoichiometry\b/gi,"Stoichiometry").replace(/\bVastal\b/gi,"Vatsal").trim();
+  const acronyms={icse:"ICSE",isc:"ISC",cisce:"CISCE",cbse:"CBSE",mcq:"MCQ",pyq:"PYQ",pdf:"PDF",docx:"DOCX",jee:"JEE",neet:"NEET",iit:"IIT",ai:"AI"};
+  const smallWords=new Set(["a","an","and","as","at","by","for","from","in","of","on","or","the","to","with"]);
+  return title.replace(/\b[\p{L}][\p{L}'’.-]*\b/gu,(word,offset)=>{const lower=word.toLocaleLowerCase();if(acronyms[lower])return acronyms[lower];if(offset>0&&smallWords.has(lower))return lower;if(word===word.toLocaleUpperCase()&&word.length>1)return word[0]+word.slice(1).toLocaleLowerCase();if(word===word.toLocaleLowerCase())return word[0].toLocaleUpperCase()+word.slice(1);return word;});
+}
+export function formatMaterialSubject(value) {
+  const subjects=[...new Map(String(value||"").split(/[,;|\n]+/).map(part=>part.trim().replace(/\s+/g," ")).filter(Boolean).map(part=>[part.toLocaleLowerCase(),part])).values()];
+  return subjects.length>3?`All Subjects (${subjects.length})`:subjects.join(", ");
+}
+export function deduplicateResources(items) {
+  const seen = new Set();
+  return items.filter(item => {
+    // Match the runtime's exact-row identity. In particular, distinct source URLs
+    // and any other differing published field must remain independently discoverable.
+    const identity = CATALOG_FIELDS.map(field => [field, clean(item[field])]);
+    const key = JSON.stringify(identity);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
 
 function safeUrl(value) {
   const raw = clean(value);
@@ -59,32 +81,13 @@ function materialKey(item) {
   return [item["Book Name"], item.Subject, item.Category, item.Edition].map(value => clean(value).toLowerCase()).join("|");
 }
 
-function displayTitle(value) {
-  const acronyms = new Set(["ICSE", "ISC", "CBSE", "CISCE", "PYQ", "PYQS", "JEE", "NEET", "MCQ", "MCQS", "DNA", "RNA", "HTML", "CSS", "AI"]);
-  return clean(value)
-    .replace(/\.(?:pdf|docx?)$/i, "")
-    .replace(/\s*\([12]\)$/, "")
-    .replace(/_+/g, " ")
-    .replace(/([A-Za-z])-(?=[A-Za-z0-9])/g, "$1 ")
-    .replace(/([0-9])-(?=[A-Za-z])/g, "$1 ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .replace(/\bVastal\b/gi, "Vatsal")
-    .split(" ")
-    .map(token => /^[A-Z]{2,}$/.test(token) && !acronyms.has(token) ? token[0] + token.slice(1).toLowerCase() : token)
-    .join(" ");
-}
-function displaySubject(value) {
-  const parts = [...new Map(clean(value).split(/[,;|]+/).map(part => part.trim().replace(/\s+/g, " ")).filter(Boolean).map(part => [part.toLocaleLowerCase(), part])).values()];
-  return parts.length > 3 ? `All Subjects (${parts.length})` : parts.join(", ");
-}
-
 export function renderCard(item) {
-  const title = displayTitle(item["Book Name"] || item.Subject || "Study material");
-  const subject = displaySubject(item.Subject);
+  const title = formatMaterialTitle(item["Book Name"] || item.Subject || "Study material");
+  const rawSubject = clean(item.Subject);
+  const subject = formatMaterialSubject(rawSubject);
   const category = clean(item.Category);
   const edition = clean(item.Edition);
-  const publisher = clean(item["Publisher/Company"] || item.Publisher).replace(/\bVastal\b/gi, "Vatsal");
+  const publisher = formatMaterialTitle(clean(item["Publisher/Company"] || item.Publisher));
   const scope = clean(item.Scope);
   const size = clean(item["File Size"]);
   const hasFileSize = Boolean(size) && !/^(?:size\s+not\s+listed|not\s+listed|unknown|n\/?a|na|-)$/i.test(size);
@@ -92,8 +95,7 @@ export function renderCard(item) {
   const url = resourceUrl(item);
   let source = "Link unavailable";
   try { source = url && new URL(url).hostname.toLowerCase().endsWith("drive.google.com") ? "Direct Drive" : url ? "External source" : source; } catch { /* keep safe fallback */ }
-  const meta = [subject, category, edition && edition !== "Not Specified" ? `Ed. ${edition}` : "", publisher]
-    .filter(Boolean).map(value => `<span class="mc-material-meta-chip">${esc(value)}</span>`).join("");
+  const meta = [subject ? `<span class="mc-material-meta-chip" title="${esc(rawSubject)}">${esc(subject)}</span>` : "", category ? `<span class="mc-material-meta-chip">${esc(category)}</span>` : "", edition && edition !== "Not Specified" ? `<span class="mc-material-meta-chip">Ed. ${esc(edition)}</span>` : "", publisher ? `<span class="mc-material-meta-chip">${esc(publisher)}</span>` : ""].filter(Boolean).join("");
   const actionLabel = isVerifiedPdfResource(item, url) ? "Open PDF" : "Open Resource";
   const action = url
     ? `<a class="mc-material-action mc-material-open" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span>${actionLabel}</span></a>`
@@ -107,18 +109,6 @@ const CATALOG_FIELDS = [
   "Link", "Lecture Link", "Telegram Channel Post Link", "Edition",
   "Latest Edition Available?", "Latest Edition Link", "Share ID"
 ];
-
-export function deduplicateResources(items) {
-  const seen = new Set();
-  return items.filter(item => {
-    // Exact-row identity includes every published field, especially source URLs.
-    // Similar titles or metadata must not collapse two distinct resources.
-    const key = JSON.stringify(CATALOG_FIELDS.map(field => [field, clean(item[field])]));
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-}
 
 function schemaFor(resources, totalCount) {
   const learningResources = resources.map((item, index) => {
@@ -160,10 +150,9 @@ export async function buildCatalog({ root = resolve(fileURLToPath(new URL("..", 
 
   const modified = now.toISOString().slice(0, 10);
   const indexPath = resolve(root, "index.html");
-  const uniqueResources = deduplicateResources(resources);
   const catalogPayload = {
     fields: CATALOG_FIELDS,
-    rows: uniqueResources.map(item => CATALOG_FIELDS.map(key => clean(item[key])))
+    rows: resources.map(item => CATALOG_FIELDS.map(key => clean(item[key])))
   };
   const catalogJson = JSON.stringify(catalogPayload);
   const catalogJsonPath = resolve(root, "catalog-data.json");
@@ -172,6 +161,7 @@ export async function buildCatalog({ root = resolve(fileURLToPath(new URL("..", 
   const catalogChanged = previousCatalog !== catalogJson;
   const previousHtml = await readFile(indexPath, "utf8");
   let html = previousHtml;
+  const uniqueResources = deduplicateResources(resources);
   const firstPage = uniqueResources.slice(0, 12);
   html = replaceMarkedBlock(html, "<!-- CATALOG_CARDS_START -->", "<!-- CATALOG_CARDS_END -->", firstPage.map(renderCard).join("\n"));
   const safeJson = value => JSON.stringify(value).replace(/</g, "\\u003c");
