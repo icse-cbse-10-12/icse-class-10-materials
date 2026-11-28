@@ -80,13 +80,14 @@ test("search is debounced and result rendering is capped at 12 cards per batch",
   assert.match(html, /onclick="loadMoreMaterials\(\)"/);
 });
 
-test("empty state resets filters and opens EduBot with the searched topic prefilled", () => {
+test("empty state resets filters and opens the EduBot availability notice without sending a prompt", () => {
   assert.match(script, /function clearSearchAndFilters\(\)/);
   assert.match(script, /function askEduBotAboutSearch\(\)/);
-  assert.ok(script.includes("Please explain"));
-  assert.ok(script.includes("ICSE Class 10 level"));
+  assert.ok(script.includes("window.toggleEduBot(true)"));
+  assert.ok(script.includes("eduBotUnavailableNotice"));
+  assert.ok(!script.includes("Please explain"));
   assert.ok(script.includes("Clear search &amp; filters"));
-  assert.ok(script.includes("Ask EduBot about this topic"));
+  assert.ok(script.includes("EduBot temporarily unavailable"));
 });
 
 test("live search waits for two characters but permits an empty query to reset", () => {

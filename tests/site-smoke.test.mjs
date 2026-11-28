@@ -15,13 +15,14 @@ test("all public pages load the shared academic design layer", () => {
   }
 });
 
-test("EduBot shared API module is not loaded during initial page parsing", () => {
+test("EduBot UI controller is notice-only and never loads the shared AI client", () => {
   const html = read("index.html");
-  assert.match(html, /edubot-loader\.js\?v=2/);
-  assert.doesNotMatch(html, /<script[^>]+gemini-ai\.js/i);
   const loader = read("edubot-loader.js");
-  assert.match(loader, /import\(\"\.\/gemini-ai\.js\?v=3\"\)/);
-  assert.match(loader, /addEventListener\(\"submit\"/);
+  assert.match(html, /edubot-loader\.js\?v=3/);
+  assert.ok(html.includes("eduBotUnavailableNotice"));
+  assert.doesNotMatch(html, /<script[^>]+gemini-ai\.js/i);
+  assert.doesNotMatch(loader, /gemini-ai\.js|fetch\(/);
+  assert.match(loader, /function toggleEduBot\(open\)/);
 });
 
 test("service worker does not precache broken or heavy AI assets", () => {
@@ -72,11 +73,13 @@ test("offline app assets keep versioned cache keys and navigation fallback is qu
   assert.match(sw, /return cached \|\| response/);
 });
 
-test("EduBot lazy loading coalesces concurrent submits and can retry focus after failure", () => {
+test("EduBot navigation controls reveal an accessible unavailable notice", () => {
   const loader = read("edubot-loader.js");
-  assert.match(loader, /let submissionPending = false/);
-  assert.match(loader, /if \(submissionPending\) return/);
-  assert.doesNotMatch(loader, /\{ once: true \}/);
+  const html = read("index.html");
+  assert.ok(html.includes('id="eduBotUnavailableNotice"'));
+  assert.match(loader, /notice\.hidden = !Boolean\(open\)/);
+  assert.match(loader, /notice\.focus\(\{ preventScroll: true \}\)/);
+  assert.doesNotMatch(loader, /submissionPending|gemini-ai\.js|fetch\(/);
 });
 
 test("service-worker precache includes exact versioned CSS keys used by the homepage and login", () => {
@@ -123,9 +126,11 @@ test("Telegram, feedback and appearance controls are secondary to material disco
   assert.match(html, /https:\/\/t\.me\/ICSEMasterClass10/, "the Telegram link remains available outside the header");
 });
 
-test("the unused portal URL redirects to the real catalogue and contains no demo resources", () => {
+test("the portal provides guest access and explains the temporary account pause", () => {
   const portal = read("portal.html");
-  assert.match(portal, /location\.replace\([\"']\.\/[\"']\)/);
+  assert.match(portal, /Guest access is available/);
+  assert.match(portal, /Student account creation and sign-in are temporarily disabled/);
+  assert.match(portal, /href="\.\/"/);
   assert.doesNotMatch(portal, /sample practice card|Sample question to demonstrate|Planned feature|Add a real resource link/i);
 });
 
@@ -185,7 +190,7 @@ test("the first-screen Telegram invitation and floating CTA are removed", () => 
 
 test("the service worker invalidates the previous app shell and precaches the new library styles", () => {
   const sw = read("sw.js");
-  assert.match(sw, /icse-masterclass-v1\.16\.0-edubot-api/);
+  assert.match(sw, /icse-masterclass-v1\.24\.0-student-privacy/);
   assert.ok(sw.includes("./src/inkbleed.js"), "APP_SHELL must precache the ink theme module");
   assert.match(sw, /academic-library\.css\?v=5/);
 });
@@ -292,7 +297,7 @@ test("privacy and terms pages are linked from the homepage, login and dashboard"
   assert.match(privacy, /Firebase Authentication/);
   assert.match(privacy, /Google Gemini/);
   assert.match(privacy, /localStorage/);
-  assert.match(privacy, /does not include built-in age verification/i);
+  assert.match(privacy, /Student account sign-in and EduBot are currently disabled/i);
 });
 
 
@@ -318,12 +323,12 @@ test("About email support provides copy and Gmail compose actions", () => {
  assert.match(script,/navigator\.clipboard\.writeText/);
  assert.match(script,/copyTextFallback/);
  assert.match(script,/Email address copied\./);
- assert.match(sw,/icse-masterclass-v1\.16\.0-edubot-api/);
+ assert.match(sw,/icse-masterclass-v1\.24\.0-student-privacy/);
 });
 
 test("offline app shell caches the legal pages and invalidates the old cache", () => {
   const sw = read("sw.js");
-    assert.match(sw, /icse-masterclass-v1\.16\.0-edubot-api/);
+    assert.match(sw, /icse-masterclass-v1\.24\.0-student-privacy/);
   assert.match(sw, /privacy-policy\.html/);
   assert.match(sw, /terms-and-conditions\.html/);
 });
@@ -376,7 +381,7 @@ test("sitemap and service worker include the new editorial pages", () => {
   const sitemap = read("sitemap.xml");
   for (const path of ["blog/","faq.html","blog/icse-class-10-date-sheet-2027.html","blog/icse-class-10-study-plan.html","blog/how-to-use-icse-masterclass-study-vault.html"]) assert.ok(sitemap.includes(path));
   const sw = read("sw.js");
-  assert.ok(sw.includes("icse-masterclass-v1.16.0-edubot-api"));
+  assert.ok(sw.includes("icse-masterclass-v1.24.0-student-privacy"));
   assert.ok(sw.includes("./blog/blog.css"));
   assert.ok(sw.includes("./faq.html"));
 });
@@ -403,16 +408,34 @@ test("dashboard links to the current official ICSE 2027 syllabus page", () => {
   assert.ok(!dashboard.includes("0.1-ICSE-Contents2.pdf"));
 });
 
-test("EduBot API integration keeps the optional-service consent gate", () => {
+test("student account and AI processing are disabled at both the public UI and shared API boundary", () => {
+  const login = read("login.html");
   const loader = read("edubot-loader.js");
-  const client = read("gemini-ai.js");
-  assert.ok(loader.includes('window.ICSEConsent && window.ICSEConsent.has("externalServices") === true'));
-  assert.ok(loader.includes('import("./gemini-ai.js?v=3")'));
-  assert.ok(client.includes("https://edubot-nu-wheat.vercel.app/api/chat"));
-  assert.ok(read("index.html").includes("up to 10 messages, including your questions and EduBot replies"));
-  assert.ok(read("privacy-policy.html").includes("EduBot API hosted on Vercel"));
+  const html = read("index.html");
+  const worker = read("worker/ai-tutor-worker.js");
+  assert.ok(login.includes("Continue as guest"));
+  assert.doesNotMatch(login, /firebase-auth\.js|createUserWithEmailAndPassword|signInWithEmailAndPassword/);
+  assert.ok(html.includes("eduBotUnavailableNotice"));
+  assert.ok(loader.includes("eduBotUnavailableNotice"));
+  assert.doesNotMatch(loader, /gemini-ai\.js|fetch\(/);
+  assert.ok(worker.includes("student privacy safeguards"));
+  assert.ok(read("privacy-policy.html").includes("Student sign-up and sign-in are currently disabled"));
 });
 
+
+test("student account and AI processing are disabled at both the public UI and shared API boundary", () => {
+  const login = read("login.html");
+  const loader = read("edubot-loader.js");
+  const html = read("index.html");
+  const worker = read("worker/ai-tutor-worker.js");
+  assert.ok(login.includes("Continue as guest"));
+  assert.doesNotMatch(login, /firebase-auth\.js|createUserWithEmailAndPassword|signInWithEmailAndPassword/);
+  assert.ok(html.includes("eduBotUnavailableNotice"));
+  assert.ok(loader.includes("eduBotUnavailableNotice"));
+  assert.doesNotMatch(loader, /gemini-ai\.js|fetch\(/);
+  assert.ok(worker.includes("student privacy safeguards"));
+  assert.ok(read("privacy-policy.html").includes("Student sign-up and sign-in are currently disabled"));
+});
 
 test("external resource links show a clear source notice and generic open action", () => {
   const script = read("script.js");
