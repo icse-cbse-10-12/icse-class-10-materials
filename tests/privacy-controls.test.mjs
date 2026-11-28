@@ -56,6 +56,13 @@ test("student account access is guest-only and does not load Firebase Authentica
   assert.ok(portal.includes("Student account creation and sign-in are temporarily disabled"));
 });
 
+test("standalone Study Vault EduBot route does not embed the catalogue or expose a stale active-service claim", () => {
+  const route = read("EduBot/index.html");
+  assert.ok(route.includes("EduBot is temporarily unavailable"));
+  assert.ok(route.includes("verifiable parent/guardian-consent safeguards"));
+  assert.doesNotMatch(route, /<iframe|data-existing-app|edubotChatForm|api\/chat|AI-provider routing remain in effect/i);
+});
+
 test("EduBot is disabled in the student UI and no chat form or AI client is loaded", () => {
   const html = read("index.html");
   const loader = read("edubot-loader.js");
