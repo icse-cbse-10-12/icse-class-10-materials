@@ -168,7 +168,7 @@ export async function buildCatalog({ root = resolve(fileURLToPath(new URL("..", 
   html = replaceMarkedBlock(html, "<!-- CATALOG_DATA_START -->", "<!-- CATALOG_DATA_END -->", '<link rel="preload" href="./catalog-data.json" as="fetch" crossorigin>');
   html = replaceMarkedBlock(html, "<!-- CATALOG_SCHEMA_START -->", "<!-- CATALOG_SCHEMA_END -->", `<script type="application/ld+json" id="catalog-learning-resources">${safeJson(schemaFor(firstPage, uniqueResources.length))}</script>`);
   html = html.replace(/(<p id="itemCount"[^>]*>)[\s\S]*?(<\/p>)/, `$1${uniqueResources.length.toLocaleString("en-IN")} Materials Found$2`);
-  html = html.replace(/<span>Loading the materials catalogue…<\/span>/, `<span>${resources.length.toLocaleString("en-IN")} materials are ready to browse.</span>`);
+  html = html.replace(/<span>Loading the materials catalogue…<\/span>/, `<span>${uniqueResources.length.toLocaleString("en-IN")} materials are ready to browse.</span>`);
   const indexChanged = html !== previousHtml;
   if (catalogChanged) await writeFile(catalogJsonPath, catalogJson);
   if (indexChanged) await writeFile(indexPath, html);
