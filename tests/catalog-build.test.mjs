@@ -57,6 +57,33 @@ test("resource cards use accurate labels for different resource formats", () => 
   assert.doesNotMatch(renderCard({ "Book Name":"Unknown size", Subject:"Physics", Format:"PDF", "File Size":"Size not listed", "Google Drive Link":"https://drive.google.com/file/d/x/view" }), /Size not listed/);
 });
 
+test("catalog cache retains all source rows while prerendered cards remove only exact duplicates", async () => {
+  const root = await mkdtemp(join(tmpdir(), "icse-catalog-source-rows-"));
+  try {
+    await writeFile(join(root, "index.html"), '<p id="itemCount">0 Materials Found</p><span>Loading the materials catalogue…</span><!-- CATALOG_CARDS_START --><!-- CATALOG_CARDS_END --><!-- CATALOG_DATA_START --><!-- CATALOG_DATA_END --><!-- CATALOG_SCHEMA_START --><!-- CATALOG_SCHEMA_END -->');
+    await writeFile(join(root, "sitemap.xml"), '<urlset><url><loc>https://icse-cbse-10-12.github.io/icse-class-10-materials/</loc><lastmod>2026-01-01</lastmod></url></urlset>');
+    const csv = [
+      'Book Name,Subject,Category,Format,Google Drive Link',
+      'Chemistry Notes,Chemistry,Notes,PDF,https://drive.google.com/file/d/one/view',
+      'Chemistry Notes,Chemistry,Notes,PDF,https://drive.google.com/file/d/one/view',
+      'Chemistry Notes,Chemistry,Notes,PDF,https://drive.google.com/file/d/two/view'
+    ].join("\n");
+    const result = await buildCatalog({ root, csvText: csv, now: new Date("2026-11-28T00:00:00Z") });
+    const cache = JSON.parse(await readFile(join(root, "catalog-data.json"), "utf8"));
+    const html = await readFile(join(root, "index.html"), "utf8");
+    const urlIndex = cache.fields.indexOf("Google Drive Link");
+    assert.equal(result.count, 3);
+    assert.equal(result.uniqueCount, 2);
+    assert.equal(cache.rows.length, 3, "the JSON cache must retain every published source row");
+    assert.deepEqual(cache.rows.map(row => row[urlIndex]), [
+      "https://drive.google.com/file/d/one/view",
+      "https://drive.google.com/file/d/one/view",
+      "https://drive.google.com/file/d/two/view"
+    ]);
+    assert.equal((html.match(/mc-prerendered-row/g) || []).length, 2);
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
 test("empty catalog input is rejected without replacing existing content", async () => {
   await assert.rejects(() => buildCatalog({ root: tmpdir(), csvText: "" }), /no material rows/);
 });
