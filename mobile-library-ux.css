@@ -1,0 +1,57 @@
+/* Mobile-first catalogue polish. Keep the landing and subject search states mutually exclusive. */
+@media (max-width: 700px) {
+  #globalSearchWrap,
+  .study-desk-detail-search {
+    position: sticky;
+    top: max(6px, env(safe-area-inset-top));
+    z-index: 35;
+    padding: 8px;
+    border: 1px solid var(--site-border, #334155);
+    border-radius: 12px;
+    background: var(--site-surface, #111827);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .16);
+  }
+  .mc-material-actions .mc-material-action {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mc-material-actions .mc-material-open {
+    background: var(--site-accent, #f59e0b);
+    color: #111827;
+    border-color: transparent;
+    font-weight: 800;
+  }
+  .mc-material-actions .js-toggle-save {
+    min-width: 44px;
+    border: 1px solid currentColor;
+    background: transparent;
+  }
+}
+
+.mc-material-subject-popover { position: relative; display: inline-block; }
+.mc-material-subject-popover > summary { cursor: pointer; list-style: none; }
+.mc-material-subject-popover > summary::-webkit-details-marker { display: none; }
+.mc-material-subject-popover-content {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 6px);
+  left: 0;
+  display: block;
+  width: min(280px, 78vw);
+  padding: 10px 12px;
+  border: 1px solid var(--site-border, #475569);
+  border-radius: 10px;
+  background: var(--site-panel, #0b1220);
+  color: var(--site-text, #f8fafc);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .28);
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: normal;
+}
+.mc-material-subject-popover[open] { z-index: 51; }
+.pwa-install-settings-link { min-height: 44px; padding: 8px 0; color: var(--site-accent, #f59e0b); font-size: 12px; font-weight: 700; text-align: left; text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) {
+  #globalSearchWrap, .study-desk-detail-search { scroll-behavior: auto; }
+}

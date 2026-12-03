@@ -582,6 +582,7 @@ function checkHashRoute() {
   const sharedPage = document.getElementById("sharedMaterialPage");
 
   if (sharedPage) {
+    sharedPage.hidden = true;
     sharedPage.style.display = "none";
   }
 
@@ -1101,6 +1102,7 @@ function closeSubjectSubPage() {
   const sharedPage = document.getElementById("sharedMaterialPage");
 
   if (sharedPage) {
+    sharedPage.hidden = true;
     sharedPage.style.display = "none";
   }
 
@@ -1209,7 +1211,7 @@ function renderGrid(data, appendFrom = 0) {
       <article class="mc-material-row">
         <div class="mc-material-main">
           <div class="mc-material-meta">
-            ${subject ? `<span class="mc-material-subject">${escapeHTML(subject)}</span>` : ""}
+            ${subject ? (subject.startsWith("All Subjects (") ? `<details class="mc-material-subject-popover"><summary class="mc-material-subject">${escapeHTML(subject)}</summary><span class="mc-material-subject-popover-content">${escapeHTML([...new Set(String(item["Subject"] || "").split(/[,;|]+/).map(value => value.trim()).filter(Boolean))].join(", "))}</span></details>` : `<span class="mc-material-subject">${escapeHTML(subject)}</span>`) : ""}
             ${category ? `<span class="mc-material-category">${escapeHTML(category)}</span>` : ""}
             ${editionText ? `<span class="mc-material-edition">${escapeHTML(editionText)}</span>` : ""}
             ${publisher ? `<span class="mc-material-publisher">${escapeHTML(publisher)}</span>` : ""}
@@ -1346,6 +1348,7 @@ function showSharedMaterialPage(shareId) {
   );
 
   document.body.classList.add("shared-material-mode");
+  page.hidden = false;
   page.style.display = "block";
 
   const titleEl = document.getElementById("sharedMaterialTitle");
