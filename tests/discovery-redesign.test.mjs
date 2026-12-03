@@ -49,3 +49,59 @@ test("discovery styles include responsive, focus and reduced-motion support", ()
   assert.match(css, /\.materials-shortcuts/);
   assert.match(css, /\.hero-visual/);
 });
+
+
+test("unselected shared material and document viewer stay out of the initial page", () => {
+  const html = read("index.html");
+  const js = read("script.js");
+  assert.match(html, /id="sharedMaterialPage"\s+hidden/);
+  assert.match(html, /id="detailView"[\s\S]*?hidden/);
+  assert.match(html, /id="eduBotUnavailableNotice"[^>]*hidden/);
+  assert.match(js, /page\.hidden = false/);
+  assert.match(js, /sharedPage\.hidden = true/);
+});
+
+test("offline state remains event-driven and iOS install guidance lives in Settings", () => {
+  const html = read("index.html");
+  const pwa = read("pwa.js");
+  assert.match(html, /id="offlineNotice"[^>]*hidden/);
+  assert.match(pwa, /navigator\.onLine !== false/);
+  assert.match(pwa, /addEventListener\("offline"/);
+  assert.match(pwa, /addEventListener\("online"/);
+  assert.match(html, /id="pwaInstallHelpSection"[\s\S]*?id="pwaIosInstallGuide"/);
+  assert.match(html, /id="pwaIosInstallSettingsLink"[^>]*toggleSettings\(true\)/);
+  assert.match(pwa, /iosSettingsLink\.hidden = false/);
+});
+
+test("mobile catalogue controls are compact, touch-sized and subject metadata expands accessibly", () => {
+  const html = read("index.html");
+  const js = read("script.js");
+  const css = read("mobile-library-ux.css");
+  assert.match(html, /mobile-library-ux\.css/);
+  assert.match(js, /mc-material-subject-popover/);
+  assert.match(js, /mc-material-subject-popover-content/);
+  assert.match(css, /min-height:\s*44px/);
+  assert.match(css, /#globalSearchWrap[\s\S]*?position:\s*sticky/);
+  assert.match(css, /\.study-desk-detail-search[\s\S]*?position:\s*sticky/);
+});
+
+test("legal and FAQ copy remains available in native collapsed disclosures", () => {
+  const html = read("index.html");
+  assert.match(html, /<details class="library-legal">/);
+  assert.doesNotMatch(html, /<details class="library-legal" open>/);
+  assert.match(html, /About ICSE MasterClass Study Vault/);
+  assert.match(html, /Resource Index, Copyright and Disclaimer/);
+  assert.match(html, /not affiliated with, authorised by or endorsed by CISCE/i);
+  assert.match(html, /mailto:icsemasterclass@gmail\.com/);
+  assert.match(html, /<section id="study-vault-faq"/);
+  assert.match(html, /<details><summary>Is ICSE MasterClass an official CISCE website\?/);
+});
+
+
+test("global and subject search remain one-at-a-time navigation states", () => {
+  const js = read("script.js");
+  assert.match(js, /globalWrap\?\.classList\.add\("hidden"\)/);
+  assert.match(js, /detailView\?\.classList\.remove\("hidden"\)/);
+  assert.match(js, /getElementById\("globalSearchWrap"\)\?\.classList\.remove\("hidden"\)/);
+  assert.match(js, /detailView\?\.classList\.add\("hidden"\)/);
+});

@@ -5,6 +5,8 @@
   const installAction = document.getElementById("pwaInstallAction");
   const installDescription = document.getElementById("pwaInstallDescription");
   const iosGuide = document.getElementById("pwaIosInstallGuide");
+  const installHelpSection = document.getElementById("pwaInstallHelpSection");
+  const iosSettingsLink = document.getElementById("pwaIosInstallSettingsLink");
   const offlineNotice = document.getElementById("offlineNotice");
 
   const isStandalone = () =>
@@ -37,8 +39,9 @@
 
   if (!isStandalone() && isAppleMobileSafari() && installCard && iosGuide) {
     installCard.hidden = false;
-    installDescription.textContent =
-      "Add Study Vault to your iPhone or iPad home screen from Safari.";
+    installDescription.textContent = "iPhone and iPad installation steps are available in Website Settings.";
+    if (iosSettingsLink) iosSettingsLink.hidden = false;
+    if (installHelpSection) installHelpSection.hidden = false;
     iosGuide.hidden = false;
     installAction.hidden = true;
   }
@@ -47,10 +50,13 @@
     if (installCard) installCard.hidden = false;
     if (installAction) installAction.hidden = false;
     if (iosGuide) iosGuide.hidden = true;
+    if (installHelpSection) installHelpSection.hidden = true;
+    if (iosSettingsLink) iosSettingsLink.hidden = true;
   });
 
   document.addEventListener("icse:pwa-installed", () => {
     if (installCard) installCard.hidden = true;
+    if (installHelpSection) installHelpSection.hidden = true;
   });
 
   if (!("serviceWorker" in navigator)) return;
