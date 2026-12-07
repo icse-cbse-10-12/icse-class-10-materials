@@ -211,9 +211,10 @@ test("PWA installation is available from the secondary navigation, not the heade
 });
 
 
-test("copyright, non-affiliation and takedown information are visible by default and remain collapsible", () => {
+test("copyright, non-affiliation and takedown information remain in a collapsed accessible disclosure", () => {
   const html = read("index.html");
-  assert.match(html, /<details class="library-legal" open>/);
+  assert.match(html, /<details class="library-legal">/);
+  assert.doesNotMatch(html, /<details class="library-legal" open>/);
   assert.match(html, /not affiliated with, authorised by or endorsed by the Council/);
   assert.match(html, /Third-party materials, publications, book covers and trademarks remain the property/);
   assert.match(html, /mailto:icsemasterclass@gmail.com/);
@@ -304,7 +305,8 @@ test("privacy and terms pages are linked from the homepage, login and dashboard"
 test("About and copyright panel uses the compact navy reference design", () => {
  const html=read("index.html"); const css=read("academic-library.css");
  assert.match(html,/academic-library\.css\?v=5/);
- assert.match(html,/<details class="library-legal" open>/);
+ assert.match(html,/<details class="library-legal">/);
+ assert.doesNotMatch(html,/<details class="library-legal" open>/);
  assert.match(html,/Extensive Subject Support/); assert.match(html,/Curated Resource Formats/);
  assert.match(html,/Resource Index, Copyright and Disclaimer/);
  assert.match(css,/About \/ copyright panel — match the compact navy reference layout/);
