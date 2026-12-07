@@ -1,0 +1,54 @@
+/* ICSE Study Vault — restrained slate visual system. No gradients, glow or external assets. */
+:root{color-scheme:dark;--sv-bg:#171d26;--sv-panel:#202a36;--sv-card:#222e3b;--sv-raised:#283544;--sv-line:#3a4756;--sv-text:#e2e7ed;--sv-muted:#aab4c0;--sv-accent:#8198b2;--sv-accent-strong:#9aadc3;--sv-focus:#b3c5d8}
+html,body{background:var(--sv-bg);color:var(--sv-text)}
+body.vault-home,body.materials-page{background:var(--sv-bg);color:var(--sv-text)}
+.topbar{background:#1a222d;border-color:var(--sv-line);backdrop-filter:none;-webkit-backdrop-filter:none}
+.brand-copy strong,.brand-copy em{color:var(--sv-text)}.brand-copy small,.nav a{color:var(--sv-muted)}
+.nav a:hover,.nav a[aria-current=page]{color:#f0f3f7;border-bottom-color:var(--sv-accent)}
+.menu-toggle{background:var(--sv-panel);border-color:var(--sv-line);color:var(--sv-text)}
+.skip-link:focus{background:#33465c;color:#fff}
+.vault-home .hero{background:var(--sv-panel);border:1px solid var(--sv-line);border-radius:5px;box-shadow:none}
+.vault-home .eyebrow,.pathways-heading .eyebrow,.section-heading .eyebrow,.catalogue-kicker,.materials-overline{color:var(--sv-accent-strong)}
+.eyebrow-rule{background:var(--sv-accent)}.eyebrow-dot{color:var(--sv-accent)}
+.vault-home .hero h1,.pathways-heading h2,.section-heading h2,.support-intro h2,.materials-intro-copy h1,.catalogue-heading h2{color:var(--sv-text)}
+.vault-home .hero h1 span,.materials-intro-copy h1 span{color:var(--sv-accent-strong)}
+.vault-home .lead,.pathways-heading>p,.path-description,.subject-card>span:last-child,.support-intro>p:last-child,.materials-intro-copy>p:last-child,.materials-aside p,.catalogue-heading>p{color:var(--sv-muted)}
+.vault-home .home-search{background:#151c25;border:1px solid #465465;border-radius:4px;box-shadow:none}
+.vault-home .home-search:focus-within{border-color:var(--sv-accent);box-shadow:0 0 0 2px rgba(129,152,178,.2)}
+.vault-home .home-search input{color:var(--sv-text)}.vault-home .home-search input::placeholder{color:#8793a1}
+.search-mark{border-color:var(--sv-accent)}.search-mark:after{background:var(--sv-accent)}
+.vault-home .home-search button{background:#40546b;color:#f5f7fa;border:1px solid #586d84;border-radius:3px}
+.vault-home .home-search button:hover{background:#4b6078}
+.vault-home .quick-search>a{background:#263342;border:1px solid #3d4c5d;color:#c3ccd6}
+.vault-home .quick-search>a:hover{background:#303f50;border-color:#657b94;color:#fff}
+.hero-visual{background:#263442;border:1px solid #435365;border-radius:4px;color:var(--sv-text);box-shadow:none}
+.hero-visual:before{display:none}.visual-topline,.visual-bottom{color:#b5c0cc}
+.visual-sheet{box-shadow:none;border-color:#4a5b6d}
+.visual-sheet--back{background:#303e4d;color:#e0e6ed}.visual-sheet--front{background:#1b2632;color:#e0e6ed}
+.visual-sheet--front>span:first-child{color:#aab9c9}.visual-wave{border-color:#8198b2;box-shadow:0 12px 0 -10px #8198b2,0 24px 0 -22px #8198b2}
+.visual-cell,.visual-cell:before,.visual-cell:after{border-color:#8198b2}.visual-cell b{background:#8198b2}
+.vault-home .resource-path-card,.vault-home .subject-card,.materials-shortcuts>a,.materials-aside,.vault-home .support-card{background:var(--sv-panel);border:1px solid var(--sv-line);border-radius:4px;color:var(--sv-text);box-shadow:none}
+.vault-home .resource-path-card:hover,.materials-shortcuts>a:hover,.vault-home .subject-card:hover,.vault-home .support-card:hover{background:#263342;border-color:#60758d;box-shadow:none;transform:none}
+.resource-path-card>strong,.vault-home .subject-card strong,.materials-shortcuts strong,.materials-aside strong,.support-card strong{color:var(--sv-text)}
+.path-index,.materials-shortcuts small,.materials-aside-index,.support-number{color:var(--sv-accent-strong)}
+.path-action,.path-action b,.materials-shortcuts>a>b,.subject-card b,.support-card b{color:var(--sv-accent-strong)}
+.path-art,.shortcut-art,.path-notes .path-art,.path-practice .path-art,.path-papers .path-art,.shortcut-questions,.shortcut-papers,.shortcut-specimen{background:#2b3948;border:1px solid #46596d}
+.path-notes .path-art:before,.path-practice .path-art:before,.path-papers .path-art:before,.shortcut-art:before,.shortcut-questions:after,.shortcut-specimen:after{border-color:#91a5bc}
+.path-notes .path-art:after,.shortcut-art:before{background:#91a5bc;box-shadow:0 8px #637991,0 16px #637991}
+.path-practice .path-art:after,.path-papers .path-art:after{border-color:#91a5bc}.path-practice .path-art i{background:#91a5bc}
+.path-papers .path-art:before{background:repeating-linear-gradient(to bottom,transparent 0 10px,rgba(145,165,188,.5) 10px 11px)}
+.materials-intro-copy{background:var(--sv-panel);border:1px solid var(--sv-line);border-radius:4px;color:var(--sv-text)}
+.materials-aside{background:#1c2631}.catalogue-kicker{border-color:var(--sv-line)}
+.catalogue-frame{background:var(--sv-panel);border:1px solid var(--sv-line);border-radius:4px;box-shadow:none}
+.catalogue-heading{border-color:var(--sv-line)}.catalogue-heading h2{color:var(--sv-text)}
+.catalogue-frame iframe{background:var(--sv-bg)}
+.frame-note{border-color:var(--sv-line);color:var(--sv-muted)}.frame-note a,.text-link{color:var(--sv-accent-strong);border-color:var(--sv-accent)}
+.section-block,.closing-note{border-color:var(--sv-line)}
+.subject-grid{border-color:var(--sv-line);background:var(--sv-line)}
+.vault-home .subject-card:before{background:transparent}.vault-home .subject-card:hover:before{background:var(--sv-accent)}
+.vault-home .subject-card{border:0}.support-card{border-color:var(--sv-line)}
+.closing-note,.closing-note p:last-child{color:var(--sv-muted)}.closing-note p:first-child{color:var(--sv-accent-strong)}
+.footer{background:#141b24;border-color:var(--sv-line)}.footer-brand,.footer-brand span,.footer-inner p,.footer nav a{color:var(--sv-muted)}
+:focus-visible,.vault-home .hero a:focus-visible,.vault-home .resource-path-card:focus-visible,.vault-home .subject-card:focus-visible,.materials-shortcuts a:focus-visible,.materials-page .frame-note a:focus-visible{outline:3px solid var(--sv-focus);outline-offset:3px}
+@media(max-width:700px){.vault-home .hero{background:var(--sv-panel)}.materials-shortcuts>a{background:var(--sv-panel)}.catalogue-frame{margin-inline:-3px}}
+@media(prefers-reduced-motion:reduce){.vault-home .subject-card,.vault-home .support-card{transition:none!important}}
