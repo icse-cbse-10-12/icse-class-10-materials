@@ -128,7 +128,7 @@ body.mc-home[data-site-mode="dark"] .library-refinement-filters,body.mc-home[dat
  body.mc-home[data-site-mode] #siteNavToggle{min-width:42px;width:42px;min-height:42px;padding:8px;border-radius:9px!important}
  body.mc-home[data-site-mode] #siteNavToggle span{display:none}
  body.mc-home[data-site-mode] #headerActions{display:none!important}
- body.mc-home[data-site-mode] #mobileAccountLink,body.mc-home[data-site-mode] #mobileSignupLink{display:none!important}
+ body.mc-home[data-site-mode] #mobileAccountLink,body.mc-home[data-site-mode] #mobileSignupLink{display:inline-flex!important;width:36px!important;height:36px!important;min-height:36px!important;flex:0 0 36px}
  body.mc-home[data-site-mode] #mainContent{width:calc(100% - 28px)!important;padding:16px 0 38px!important}
  body.mc-home[data-site-mode] .library-discovery{padding:23px 18px!important;margin-bottom:22px!important;border-radius:16px!important}
  body.mc-home[data-site-mode] .library-heading h1{font-size:clamp(30px,9vw,40px)!important;max-width:17ch}

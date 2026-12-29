@@ -10,4 +10,5 @@ test("layout and typography use a consistent responsive system",()=>{assert.matc
 test("existing dark and midnight appearance modes remain supported",()=>{assert.match(css,/data-site-mode="dark"/);assert.match(css,/data-site-mode="midnight"/)});
 test("keyboard focus, reduced motion and minimum touch sizing are covered",()=>{assert.match(css,/:focus-visible/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(css,/min-height:44px/)});
 test("existing search, navigation and subject interactions remain intact",()=>{for(const s of ["scheduleMaterialSearch('global')","runQuickSearch('PYQs 2026')","setSubjectGroup('Sciences')",'id="mainSubjectGrid"',"toggleSiteNav(true)",'id="globalSearchInput"'])assert.ok(html.includes(s),`Missing existing hook ${s}`)});
+test("mobile account shortcuts remain available in the compact header",()=>{assert.match(css,/max-width:640px[\s\S]*#mobileAccountLink[\s\S]*display:inline-flex!important/)});
 test("new stylesheet is precached under a fresh service-worker version",()=>{assert.match(sw,/icse-masterclass-v1\.25\.0-ui-repair/);assert.ok(sw.includes('./study-vault-ui-repair.css?v=20261229-1'))});
