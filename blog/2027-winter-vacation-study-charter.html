@@ -13,47 +13,47 @@
       color-scheme: light;
 
       /* Page and surfaces: Charter structure with crisp white cards & navy/gold palette */
-      --background: #ede9df;
-      --surface-container-low: #f8f6f0;
-      --surface-container: #d6dfd2;
-      --surface-container-high: #cbd6c8;
+      --background: #f4f6fa;
+      --surface-container-low: #ffffff;
+      --surface-container: #eaeff5;
+      --surface-container-high: #dde4ee;
 
       /* Ink */
-      --on-surface: #282a27;
-      --on-surface-variant: #596158;
+      --on-surface: #141b29;
+      --on-surface-variant: #4a5568;
 
       /* Rules & Borders */
-      --outline: #c47d54;
-      --outline-variant: #c9cec3;
+      --outline: #d4a017;
+      --outline-variant: #d5dce6;
 
       /* Accents: Deep Navy Primary + Golden Yellow Accents */
-      --primary: #243d32;
+      --primary: #14213d;
       --on-primary: #ffffff;
-      --primary-container: #d6dfd2;
-      --on-primary-container: #243d32;
-      --accent-gold: #c47d54;
-      --on-accent-gold: #ffffff;
-      --secondary: #526c59;
+      --primary-container: #e3e8f2;
+      --on-primary-container: #14213d;
+      --accent-gold: #f5c518;
+      --on-accent-gold: #14213d;
+      --secondary: #1e4d3b;
       --on-secondary: #ffffff;
-      --secondary-container: #e3e8dc;
-      --tertiary: #9a6040;
-      --tertiary-container: #f2e2d7;
+      --secondary-container: #e6f0ec;
+      --tertiary: #855b00;
+      --tertiary-container: #fef7dc;
       --error: #9b2c2c;
       --error-container: #fbeaea;
       --on-error: #ffffff;
 
       /* Semantic */
-      --positive: #526c59;
-      --warning: #9a6040;
-      --focus: #243d32;
+      --positive: #1e4d3b;
+      --warning: #855b00;
+      --focus: #14213d;
 
       /* Data visualization series */
-      --data-1: #243d32;
-      --data-2: #c47d54;
-      --data-3: #526c59;
-      --data-4: #9a6040;
-      --data-5: #7d927c;
-      --data-context: #cbd6c8;
+      --data-1: #14213d;
+      --data-2: #d4a017;
+      --data-3: #2a4a7f;
+      --data-4: #855b00;
+      --data-5: #1e4d3b;
+      --data-context: #cbd5e1;
 
       /* Fonts */
       --font-headline: 'Libre Caslon Text', Georgia, serif;
@@ -77,44 +77,10 @@
       --gold-band-rule: 3px solid var(--accent-gold);
       --hairline: 1px solid var(--outline-variant);
       --leaf-underline: 0 1px 0 var(--outline-variant);
-      --card-shadow: 0 2px 6px rgba(36, 61, 50, 0.07);
+      --card-shadow: 0 2px 6px rgba(20, 33, 61, 0.04);
       --on-primary-hairline: rgba(255, 255, 255, 0.14);
       --on-primary-wash: rgba(255, 255, 255, 0.06);
-      --swatch-border: rgba(36, 61, 50, 0.25);
-
-      /* Related video */
-      .charter-video {
-        margin: 0 0 var(--space-xl);
-        padding: clamp(1rem, 2.5vw, 1.75rem);
-        background: var(--surface-container-low);
-        border: 1px solid var(--outline-variant);
-        border-top: 3px solid var(--accent-gold);
-        box-shadow: var(--card-shadow);
-      }
-      .charter-video h3 {
-        margin: 0 0 var(--space-sm);
-        color: var(--on-surface);
-        font-family: var(--font-headline);
-        font-size: var(--subhead-size);
-      }
-      .charter-video p {
-        margin: 0 0 var(--space-md);
-        color: var(--on-surface-variant);
-      }
-      .charter-video-frame {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        overflow: hidden;
-        background: #18251f;
-      }
-      .charter-video-frame iframe {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        border: 0;
-      }
+      --swatch-border: rgba(20, 33, 61, 0.25);
 
       /* Spacing scale (4pt base) */
       --space-xs: 0.25rem;
@@ -795,7 +761,8 @@
     .alloc-pyq { background-color: var(--accent-gold); color: var(--on-accent-gold); width: 3.33%; }
     .alloc-revision { background-color: var(--data-3); color: var(--on-primary); width: 13.33%; }
     .alloc-projects { background-color: var(--outline); color: var(--on-accent-gold); width: 6.67%; }
-    .alloc-recovery { background-color: var(--surface-container); color: var(--on-surface); width: 63.34%; }
+    .alloc-recovery { background-color: var(--surface-container); color: var(--on-surface); width: 60%; }
+    .alloc-wrapup { background-color: var(--data-5); color: var(--on-primary); width: 3.34%; }
 
     .allocation-legend {
       display: flex;
@@ -1083,6 +1050,25 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* Related video */
+    .charter-video {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: clamp(1rem, 2.5vw, 1.75rem);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--accent-gold);
+      box-shadow: var(--card-shadow);
+    }
+    .charter-video h2 { font-size: var(--subhead-size); color: var(--primary); margin-bottom: var(--space-sm); }
+    .charter-video-frame { aspect-ratio: 16 / 9; background: var(--primary); margin-top: var(--space-md); }
+    .charter-video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .charter-video a { display: inline-block; margin-top: var(--space-sm); color: var(--primary); font-weight: 600; }
+    a.btn { text-decoration: none; }
+    .eco-path a { color: inherit; }
+    #wrapup-history p { white-space: pre-wrap; margin-top: var(--space-sm); }
   </style>
 </head>
 <body>
@@ -1111,7 +1097,7 @@
           <div class="hero-kicker">Winter Vacation Comeback Plan · Class 10</div>
           <h1>The 2027 Winter Vacation Study Charter</h1>
           <p class="lede">
-            A calm, disciplined 15-hour daily framework—5.5 hours of high-focus study and 9.5 hours of outdoor play, rest, and family time—built to turn your winter break into a structured board exam comeback without burnout or guilt.
+            A calm, disciplined 15-hour daily framework—5.5 hours of high-focus study and 9 hours of outdoor play, rest, and family time, plus a 30-minute daily wrap-up,—built to turn your winter break into a structured board exam comeback without burnout or guilt.
           </p>
         </div>
         <aside class="hero-aside-note">
@@ -1133,7 +1119,7 @@
       </div>
       <div class="figure-card">
         <div class="figure-label">Recovery &amp; Family</div>
-        <div class="figure-value tabular">~9.5 hrs</div>
+        <div class="figure-value tabular">9 hrs</div>
         <div class="figure-delta">Outdoors, offline catch-ups, meals &amp; unplugged nights</div>
       </div>
       <div class="figure-card">
@@ -1145,6 +1131,22 @@
   </div>
 
   <main class="page-grid">
+
+    <!-- ICSE MasterClass video -->
+    <section class="charter-video" aria-labelledby="heading-video">
+      <h2 id="heading-video">Watch the Winter Vacation Study Charter</h2>
+      <p>Watch the video, then use the interactive planner below to organise your break.</p>
+      <div class="charter-video-frame">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/-8ICcIzAD5I"
+          title="ICSE MasterClass video: Winter Vacation Study Charter"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+      <a href="https://youtu.be/-8ICcIzAD5I" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+    </section>
 
     <!-- SECTION 1: Mindset Reset & Break Day -->
     <section id="sec-mindset" class="section-block" aria-labelledby="heading-mindset">
@@ -1330,12 +1332,12 @@
     <!-- SECTION 3: Daily Rhythm (~5.5 Hours Study / ~9 Hours Recovery) -->
     <section id="sec-rhythm" class="section-block" aria-labelledby="heading-rhythm">
       <div class="section-head">
-        <h2 id="heading-rhythm">Daily Rhythm: 5.5 Hours Study, ~9.5 Hours Recovery</h2>
+        <h2 id="heading-rhythm">Daily Rhythm: 5.5 Hours Study, 9 Hours Recovery</h2>
         <span class="section-index">Section 03 · Adjustable Timetable</span>
       </div>
 
       <p>
-        Out of 15 waking hours, dedicating 5.5 hours to focused work leaves roughly 9.5 hours for movement, meals, hobbies, and family. Rising by <strong>7:00 AM</strong> keeps your morning mind sharpest—but if you are a late-night owl, shift the entire rhythm below to match your natural clock without shrinking the recovery blocks.
+        Out of 15 waking hours, dedicating 5.5 hours to focused work leaves 9 hours for movement, meals, hobbies and family, plus a 30-minute wrap-up. Rising by <strong>7:00 AM</strong> keeps your morning mind sharpest—but if you are a late-night owl, shift the entire rhythm below to match your natural clock without shrinking the recovery blocks.
       </p>
 
       <div class="rhythm-controls">
@@ -1359,20 +1361,22 @@
         </div>
 
         <div class="allocation-box">
-          <span class="field-label">15-Hour Waking Day Allocation (5.5h Study vs. 9.5h Recovery)</span>
-          <div class="allocation-bar" role="img" aria-label="15-hour daily split: 2h pending topics, 0.5h PYQ verification, 2h active revision, 1h homework and projects, and 9.5h recovery and family">
+          <span class="field-label">15-Hour Waking Day Allocation (5.5h Study, 9h Recovery, 0.5h Wrap-Up)</span>
+          <div class="allocation-bar" role="img" aria-label="15-hour daily split: 2h pending topics, 0.5h PYQ verification, 2h active revision, 1h homework and projects, 0.5h daily wrap-up, and 9h recovery and family">
             <div class="alloc-seg alloc-pending" title="Pending Topics: 2.0 hrs">2h</div>
             <div class="alloc-seg alloc-pyq" title="PYQ Check: 0.5 hrs">0.5</div>
             <div class="alloc-seg alloc-revision" title="Active Revision: 2.0 hrs">2h</div>
             <div class="alloc-seg alloc-projects" title="Homework &amp; Files: 1.0 hr">1h</div>
-            <div class="alloc-seg alloc-recovery" title="Play, Rest, Errands &amp; Family: 9.5 hrs">9.5h Recovery, Outdoors &amp; Family</div>
+            <div class="alloc-seg alloc-wrapup" title="Daily Wrap-Up: 0.5 hrs">0.5</div>
+            <div class="alloc-seg alloc-recovery" title="Play, Rest, Errands &amp; Family: 9 hrs">9h Recovery, Outdoors &amp; Family</div>
           </div>
           <div class="allocation-legend">
             <span class="legend-item"><span class="legend-swatch" style="background: var(--primary);"></span> Pending Topics (2.0h)</span>
             <span class="legend-item"><span class="legend-swatch" style="background: var(--accent-gold);"></span> PYQ Test (0.5h)</span>
             <span class="legend-item"><span class="legend-swatch" style="background: var(--data-3);"></span> Active Revision (2.0h)</span>
             <span class="legend-item"><span class="legend-swatch" style="background: var(--outline);"></span> Homework / Files (1.0h)</span>
-            <span class="legend-item"><span class="legend-swatch" style="background: var(--surface-container);"></span> Play, Rest &amp; Family (9.5h)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--surface-container);"></span> Play, Rest &amp; Family (9h)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--data-5);"></span> Wrap-Up (0.5h)</span>
           </div>
         </div>
       </div>
@@ -1395,6 +1399,7 @@
           <textarea id="wrapup-log-input" class="textarea-control" placeholder="e.g., Finished Sound chapter + 15 PYQs; revised Chemical Bonding with short notes; completed 2 pages of Geography project." oninput="saveWrapupLog()"></textarea>
         </div>
         <div id="wrapup-saved-note" class="inline-feedback" aria-live="polite"></div>
+        <details id="wrapup-history" hidden><summary>Previous days</summary><div></div></details>
       </div>
     </section>
 
@@ -1439,22 +1444,6 @@
         <span class="section-index">Section 05 · Study Resources</span>
       </div>
 
-      <!-- Related ICSE MasterClass video -->
-      <div class="charter-video">
-        <h3>Watch the Winter Vacation Study Charter</h3>
-        <p>Watch the video guidance alongside this charter, then use the interactive planner below to organise your break.</p>
-        <div class="charter-video-frame">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/-8ICcIzAD5I"
-            title="ICSE MasterClass — 2027 Winter Vacation Study Charter"
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen></iframe>
-        </div>
-        <p style="margin: var(--space-sm) 0 0;"><a href="https://youtu.be/-8ICcIzAD5I" target="_blank" rel="noopener noreferrer">Watch directly on YouTube ↗</a></p>
-      </div>
-
       <!-- Educart Recommendation -->
       <div class="book-feature-card">
         <div>
@@ -1490,11 +1479,7 @@
             <div class="community-dest">youtube.com/@ICSEMasterClass10</div>
           </div>
           <div>
-            <button type="button" class="btn btn-primary" style="width: 100%;" onclick="copyText('youtube.com/@ICSEMasterClass10', 'yt-feedback')">
-              <i data-lucide="youtube" width="16" height="16"></i>
-              Copy YouTube Channel
-            </button>
-            <div id="yt-feedback" class="inline-feedback" aria-live="polite"></div>
+            <a class="btn btn-primary" style="width: 100%;" href="https://youtube.com/@ICSEMasterClass10" target="_blank" rel="noopener noreferrer"><i data-lucide="play" width="16" height="16"></i> Open YouTube Channel</a>
           </div>
         </div>
 
@@ -1508,11 +1493,7 @@
             <div class="community-dest">t.me/ICSEMasterClass10</div>
           </div>
           <div>
-            <button type="button" class="btn btn-primary" style="width: 100%;" onclick="copyText('t.me/ICSEMasterClass10', 'tg-feedback')">
-              <i data-lucide="send" width="16" height="16"></i>
-              Copy Telegram Channel
-            </button>
-            <div id="tg-feedback" class="inline-feedback" aria-live="polite"></div>
+            <a class="btn btn-primary" style="width: 100%;" href="https://t.me/ICSEMasterClass10" target="_blank" rel="noopener noreferrer"><i data-lucide="send" width="16" height="16"></i> Join Telegram Channel</a>
           </div>
         </div>
 
@@ -1526,11 +1507,7 @@
             <div class="community-dest">whatsapp.com/channel/0029VbCxQxX8PgsPYglegY3E</div>
           </div>
           <div>
-            <button type="button" class="btn btn-primary" style="width: 100%;" onclick="copyText('whatsapp.com/channel/0029VbCxQxX8PgsPYglegY3E', 'wa-feedback')">
-              <i data-lucide="message-circle" width="16" height="16"></i>
-              Copy WhatsApp Link
-            </button>
-            <div id="wa-feedback" class="inline-feedback" aria-live="polite"></div>
+            <a class="btn btn-primary" style="width: 100%;" href="https://whatsapp.com/channel/0029VbCxQxX8PgsPYglegY3E" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle" width="16" height="16"></i> Join WhatsApp Channel</a>
           </div>
         </div>
       </div>
@@ -1544,27 +1521,27 @@
         <div class="ecosystem-links">
           <div class="eco-item">
             <span class="eco-label">All Lecturers &amp; Notes Hub</span>
-            <span class="eco-path">v0-icsehub.vercel.app</span>
+            <span class="eco-path"><a href="https://v0-icsehub.vercel.app" target="_blank" rel="noopener noreferrer">v0-icsehub.vercel.app</a></span>
           </div>
           <div class="eco-item">
             <span class="eco-label">ICSE Class 10 All Materials</span>
-            <span class="eco-path">icse-cbse-10-12.github.io/icse-class-10-materials/</span>
+            <span class="eco-path"><a href="https://icse-cbse-10-12.github.io/icse-class-10-materials/" target="_blank" rel="noopener noreferrer">icse-cbse-10-12.github.io/icse-class-10-materials/</a></span>
           </div>
           <div class="eco-item">
             <span class="eco-label">MasterClass Study Blog</span>
-            <span class="eco-path">icsemasterclass.blogspot.com</span>
+            <span class="eco-path"><a href="https://icsemasterclass.blogspot.com" target="_blank" rel="noopener noreferrer">icsemasterclass.blogspot.com</a></span>
           </div>
           <div class="eco-item">
             <span class="eco-label">Scribd Notes (Class 10–12)</span>
-            <span class="eco-path">scribd.com/user/972484801/icsemasterclass</span>
+            <span class="eco-path"><a href="https://scribd.com/user/972484801/icsemasterclass" target="_blank" rel="noopener noreferrer">scribd.com/user/972484801/icsemasterclass</a></span>
           </div>
           <div class="eco-item">
             <span class="eco-label">Instagram &amp; X Updates</span>
-            <span class="eco-path">@ICSEMasterClass · x.com/IcseMasterClass</span>
+            <span class="eco-path"><a href="https://instagram.com/ICSEMasterClass" target="_blank" rel="noopener noreferrer">@ICSEMasterClass</a> · <a href="https://x.com/IcseMasterClass" target="_blank" rel="noopener noreferrer">x.com/IcseMasterClass</a></span>
           </div>
           <div class="eco-item">
             <span class="eco-label">MasterClass 11–12 &amp; JEE Wing</span>
-            <span class="eco-path">@MasterClass11and12 · @JEEByMasterClass · t.me/masterclass11nd12</span>
+            <span class="eco-path">@MasterClass11and12 · @JEEByMasterClass · <a href="https://t.me/masterclass11nd12" target="_blank" rel="noopener noreferrer">t.me/masterclass11nd12</a></span>
           </div>
         </div>
       </div>
@@ -1575,11 +1552,8 @@
   <footer class="shell">
     <div class="footer-inner">
       <span>ICSE MasterClass (@ICSEMasterClass10) · 2027 Board Exam Winter Study Charter</span>
-      <span>Built from your ICSE MasterClass study notes &amp; winter timetable guidance.</span>
     </div>
   </footer>
-
-  <api-shim></api-shim>
   <script>
     // Daily schedule template (offsets in minutes from wake-up time)
     const SCHEDULE_TEMPLATE = [
@@ -1697,8 +1671,32 @@
       ledgerItems: [],
       wakeMinutes: 420,
       completedBlocks: [],
-      wrapupNote: ``
+      wrapupNote: ``,
+      wrapupHistory: [],
+      dayKey: ''
     };
+    const STORAGE_KEY = 'icseWinterCharter2027';
+
+    // A study day rolls over at 4 AM, so late nights stay on the same day
+    function todayKey() {
+      const d = new Date(Date.now() - 4 * 60 * 60 * 1000);
+      return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(function (n) { return String(n).padStart(2, '0'); }).join('-');
+    }
+
+    function rollOverDay() {
+      const today = todayKey();
+      if (appState.dayKey === today) return false;
+      const note = (appState.wrapupNote || '').trim();
+      if (appState.dayKey && note) {
+        appState.wrapupHistory = [{ day: appState.dayKey, note: note }].concat(appState.wrapupHistory || []).slice(0, 60);
+      }
+      if (appState.dayKey) {
+        appState.completedBlocks = [];
+        appState.wrapupNote = '';
+      }
+      appState.dayKey = today;
+      return true;
+    }
 
     let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
     let persistTimeout = null;
@@ -1722,13 +1720,12 @@
       return `${mins} mins`;
     }
 
-    async function persistState() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
-        try {
-          await window.notebookAppApi.setAppState(appState);
-        } catch (err) {
-          // Graceful fallback if host rejects transient write
-        }
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        return true;
+      } catch (err) {
+        return false;
       }
     }
 
@@ -2054,6 +2051,17 @@
     function renderWrapupLog() {
       const input = document.getElementById('wrapup-log-input');
       if (input) input.value = appState.wrapupNote || ``;
+      const box = document.getElementById('wrapup-history');
+      if (!box) return;
+      const history = appState.wrapupHistory || [];
+      box.hidden = history.length === 0;
+      const list = box.querySelector('div');
+      list.textContent = '';
+      history.forEach(function (entry) {
+        const p = document.createElement('p');
+        p.textContent = entry.day + ': ' + entry.note;
+        list.appendChild(p);
+      });
     }
 
     function saveWrapupLog() {
@@ -2061,9 +2069,8 @@
       const note = document.getElementById('wrapup-saved-note');
       if (!input) return;
       appState.wrapupNote = input.value;
-      if (note) note.textContent = `Daily wrap-up saved.`;
-      clearTimeout(persistTimeout);
-      persistTimeout = setTimeout(persistState, 300);
+      const saved = persistState();
+      if (note) note.textContent = saved ? `Saved on this device.` : `Could not save. Copy your note before leaving.`;
     }
 
     // Section 5: Clipboard Copy Helper (Sandbox-safe)
@@ -2112,20 +2119,24 @@
       }
     }
 
-    async function initApp() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
-        try {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === 'object') {
-            appState = Object.assign({}, DEFAULT_STATE, saved);
-            if (!appState.auditSteps) appState.auditSteps = Object.assign({}, DEFAULT_STATE.auditSteps);
-            if (!Array.isArray(appState.ledgerItems)) appState.ledgerItems = [];
-            if (!Array.isArray(appState.completedBlocks)) appState.completedBlocks = [];
-          }
-        } catch (err) {
-          // Use defaults if state fetch fails
-        }
+    function refreshDay() {
+      if (!rollOverDay()) return;
+      persistState();
+      renderSchedule();
+      renderWrapupLog();
+    }
+
+    function initApp() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && typeof saved === 'object') appState = Object.assign({}, appState, saved);
+      } catch (err) {
+        // Start with defaults
       }
+      rollOverDay();
+      persistState();
+      document.addEventListener('visibilitychange', refreshDay);
+      setInterval(refreshDay, 60000);
 
       renderMindset();
       renderAuditSteps();
@@ -2133,10 +2144,6 @@
       renderSchedule();
       renderWrapupLog();
       refreshIcons();
-
-      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
-        window.notebookAppApi.notifyAppReady();
-      }
     }
 
     document.addEventListener('DOMContentLoaded', initApp);
