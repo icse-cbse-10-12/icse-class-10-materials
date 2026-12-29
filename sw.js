@@ -57,7 +57,7 @@ const APP_SHELL = [
   "./icseYtLogo.webp",
   "./icseYtFavicon.png",
   "./icseYtPwa-192.png",
-  "./icseYtPwa-512.png"
+  "./icseYtPwa-512.png",
   "./study-vault-contrast.css",
 ];
 const NETWORK_TIMEOUT_MS = 2800;
