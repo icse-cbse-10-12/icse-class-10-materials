@@ -54,5 +54,5 @@ test("mobile quick navigation respects safe areas and the Study Tools launcher s
 
 
 test("service worker uses a fresh cache version for the route-wide consent update", () => {
-  assert.ok(read("sw.js").includes("icse-masterclass-v1.25.0-ui-repair"));
+  assert.ok(read("sw.js").includes("icse-masterclass-v1.26.0-theme-contrast"));
 });

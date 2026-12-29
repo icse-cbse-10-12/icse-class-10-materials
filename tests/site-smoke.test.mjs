@@ -190,7 +190,7 @@ test("the first-screen Telegram invitation and floating CTA are removed", () => 
 
 test("the service worker invalidates the previous app shell and precaches the new library styles", () => {
   const sw = read("sw.js");
-  assert.match(sw, /icse-masterclass-v1\.25\.0-ui-repair/);
+  assert.match(sw, /icse-masterclass-v1\.26\.0-theme-contrast/);
   assert.ok(sw.includes("./src/inkbleed.js"), "APP_SHELL must precache the ink theme module");
   assert.match(sw, /academic-library\.css\?v=5/);
 });
@@ -323,12 +323,12 @@ test("About email support provides copy and Gmail compose actions", () => {
  assert.match(script,/navigator\.clipboard\.writeText/);
  assert.match(script,/copyTextFallback/);
  assert.match(script,/Email address copied\./);
- assert.match(sw,/icse-masterclass-v1\.25\.0-ui-repair/);
+ assert.match(sw,/icse-masterclass-v1\.26\.0-theme-contrast/);
 });
 
 test("offline app shell caches the legal pages and invalidates the old cache", () => {
   const sw = read("sw.js");
-    assert.match(sw, /icse-masterclass-v1\.25\.0-ui-repair/);
+    assert.match(sw, /icse-masterclass-v1\.26\.0-theme-contrast/);
   assert.match(sw, /privacy-policy\.html/);
   assert.match(sw, /terms-and-conditions\.html/);
 });
