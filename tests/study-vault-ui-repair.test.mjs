@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
+const css=readFileSync(new URL("../study-vault-ui-repair.css",import.meta.url),"utf8");
+const sw=readFileSync(new URL("../sw.js",import.meta.url),"utf8");
+test("UI repair stylesheet loads after previous visual layers",()=>{assert.match(html,/study-vault-colour-refresh\.css[\s\S]*study-vault-ui-repair\.css\?v=20261229-1/);assert.equal((html.match(/study-vault-ui-repair\.css/g)||[]).length,1)});
+test("hero selectors outrank old data-site-mode styles and restore contrast",()=>{assert.match(css,/body\.mc-home\[data-site-mode\] \.library-discovery/);assert.match(css,/body\.mc-home\[data-site-mode\] \.library-heading h1/);assert.match(css,/color:#fff!important/);assert.match(css,/color:#e0eee5!important/);assert.match(css,/color:#687b70!important/)});
+test("layout and typography use a consistent responsive system",()=>{assert.match(css,/--vault-content:1240px/);assert.match(css,/font-family:Inter,ui-sans-serif,system-ui/);assert.match(css,/@media\(max-width:900px\)/);assert.match(css,/@media\(max-width:640px\)/);assert.match(css,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important/)});
+test("existing dark and midnight appearance modes remain supported",()=>{assert.match(css,/data-site-mode="dark"/);assert.match(css,/data-site-mode="midnight"/)});
+test("keyboard focus, reduced motion and minimum touch sizing are covered",()=>{assert.match(css,/:focus-visible/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(css,/min-height:44px/)});
+test("existing search, navigation and subject interactions remain intact",()=>{for(const s of ["scheduleMaterialSearch('global')","runQuickSearch('PYQs 2026')","setSubjectGroup('Sciences')",'id="mainSubjectGrid"',"toggleSiteNav(true)",'id="globalSearchInput"'])assert.ok(html.includes(s),`Missing existing hook ${s}`)});
+test("mobile account shortcuts remain available in the compact header",()=>{assert.match(css,/max-width:640px[\s\S]*#mobileAccountLink[\s\S]*display:inline-flex!important/)});
+test("new stylesheet is precached under a fresh service-worker version",()=>{assert.match(sw,/icse-masterclass-v1\.25\.0-ui-repair/);assert.ok(sw.includes('./study-vault-ui-repair.css?v=20261229-1'))});

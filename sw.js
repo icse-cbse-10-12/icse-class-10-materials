@@ -1,5 +1,5 @@
 // Previous caches: icse-masterclass-v1.23.0-six-routes, icse-masterclass-v1.22.0-six-routes and icse-masterclass-v1.21.0-ux-polish
-const CACHE_NAME = "icse-masterclass-v1.24.0-student-privacy";
+const CACHE_NAME = "icse-masterclass-v1.25.0-ui-repair";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -42,6 +42,7 @@ const APP_SHELL = [
   "./luxury-theme.css",
   "./luxury-theme.css?v=3",
   "./academic-library.css?v=5",
+  "./study-vault-ui-repair.css?v=20261229-1",
   "./site-polish.css?v=2",
   "./swiss-editorial.css?v=1",
   "./script.js",
