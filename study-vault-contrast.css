@@ -36,3 +36,20 @@ body.mc-home[data-site-mode] #settingsPanel :is(.theme-choice.active,.colour-cho
 body.mc-home[data-site-mode] footer,body.mc-home[data-site-mode] .mobile-bottom-nav{background:#12372e!important;color:#f1f7f2!important;}
 body.mc-home[data-site-mode] footer :is(p,a,small,span),body.mc-home[data-site-mode] .mobile-bottom-nav :is(a,button,span){color:#f1f7f2!important;}
 body.mc-home[data-site-mode] a:focus-visible,body.mc-home[data-site-mode] button:focus-visible,body.mc-home[data-site-mode] input:focus-visible,body.mc-home[data-site-mode] select:focus-visible,body.mc-home[data-site-mode] textarea:focus-visible{outline:3px solid var(--vault-focus)!important;outline-offset:3px!important;}
+
+/* Landing-page pastel surfaces keep dark text in every theme. The global dark-mode
+   ink token is light by design, but these three surfaces intentionally stay pastel. */
+body.mc-home[data-site-mode] #mainContent .mc-study-space,
+body.mc-home[data-site-mode] #mainContent .mc-channel-promo { color:#173b30!important; }
+body.mc-home[data-site-mode] #mainContent .mc-study-space :is(h2,p,.mc-colour-kicker),
+body.mc-home[data-site-mode] #mainContent .mc-channel-promo :is(h2,p,.mc-colour-kicker) { color:#173b30!important; }
+body.mc-home[data-site-mode] #mainContent .mc-study-space .mc-colour-kicker { color:#47745d!important; }
+body.mc-home[data-site-mode] #mainContent .mc-channel-promo .mc-colour-kicker { color:#95563c!important; }
+body.mc-home[data-site-mode] #mainContent .mc-study-space-copy>p:last-child,
+body.mc-home[data-site-mode] #mainContent .mc-channel-promo>div:nth-child(2)>p:last-child { color:#35594a!important; }
+body.mc-home[data-site-mode] #mainContent #mainSubjectGrid>* { color:#173b30!important; }
+body.mc-home[data-site-mode] #mainContent #mainSubjectGrid>*:nth-child(5n+2) { color:#244456!important; }
+body.mc-home[data-site-mode] #mainContent #mainSubjectGrid>*:nth-child(5n+3) { color:#414c2d!important; }
+body.mc-home[data-site-mode] #mainContent #mainSubjectGrid>*:nth-child(5n+4) { color:#4a3b5b!important; }
+body.mc-home[data-site-mode] #mainContent #mainSubjectGrid>*:nth-child(5n) { color:#71452d!important; }
+body.mc-home[data-site-mode] #mainContent #mainSubjectGrid>* :is(h2,h3,h4,p,span,small,strong,a) { color:inherit!important; }
