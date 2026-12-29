@@ -1,5 +1,5 @@
 // Previous caches: icse-masterclass-v1.23.0-six-routes, icse-masterclass-v1.22.0-six-routes and icse-masterclass-v1.21.0-ux-polish
-const CACHE_NAME = "icse-masterclass-v1.25.0-ui-repair";
+const CACHE_NAME = "icse-masterclass-v1.26.0-theme-contrast";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -57,7 +57,8 @@ const APP_SHELL = [
   "./icseYtLogo.webp",
   "./icseYtFavicon.png",
   "./icseYtPwa-192.png",
-  "./icseYtPwa-512.png"
+  "./icseYtPwa-512.png",
+  "./study-vault-contrast.css",
 ];
 const NETWORK_TIMEOUT_MS = 2800;
 const CATALOGUE_TIMEOUT_MS = 4500;

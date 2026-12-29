@@ -190,7 +190,7 @@ test("the first-screen Telegram invitation and floating CTA are removed", () => 
 
 test("the service worker invalidates the previous app shell and precaches the new library styles", () => {
   const sw = read("sw.js");
-  assert.match(sw, /icse-masterclass-v1\.25\.0-ui-repair/);
+  assert.match(sw, /icse-masterclass-v1\.26\.0-theme-contrast/);
   assert.ok(sw.includes("./src/inkbleed.js"), "APP_SHELL must precache the ink theme module");
   assert.match(sw, /academic-library\.css\?v=5/);
 });
@@ -323,12 +323,12 @@ test("About email support provides copy and Gmail compose actions", () => {
  assert.match(script,/navigator\.clipboard\.writeText/);
  assert.match(script,/copyTextFallback/);
  assert.match(script,/Email address copied\./);
- assert.match(sw,/icse-masterclass-v1\.25\.0-ui-repair/);
+ assert.match(sw,/icse-masterclass-v1\.26\.0-theme-contrast/);
 });
 
 test("offline app shell caches the legal pages and invalidates the old cache", () => {
   const sw = read("sw.js");
-    assert.match(sw, /icse-masterclass-v1\.25\.0-ui-repair/);
+    assert.match(sw, /icse-masterclass-v1\.26\.0-theme-contrast/);
   assert.match(sw, /privacy-policy\.html/);
   assert.match(sw, /terms-and-conditions\.html/);
 });
@@ -381,7 +381,7 @@ test("sitemap and service worker include the new editorial pages", () => {
   const sitemap = read("sitemap.xml");
   for (const path of ["blog/","faq.html","blog/icse-class-10-date-sheet-2027.html","blog/icse-class-10-study-plan.html","blog/how-to-use-icse-masterclass-study-vault.html"]) assert.ok(sitemap.includes(path));
   const sw = read("sw.js");
-  assert.ok(sw.includes("icse-masterclass-v1.25.0-ui-repair"));
+  assert.ok(sw.includes("icse-masterclass-v1.26.0-theme-contrast"));
   assert.ok(sw.includes("./blog/blog.css"));
   assert.ok(sw.includes("./faq.html"));
 });
@@ -469,4 +469,26 @@ test("custom 404 page includes the site favicon and remains excluded from indexi
   const html = read("404.html");
   assert.ok(html.includes('rel="icon" href="icseYtFavicon.png"'));
   assert.ok(html.includes('name="robots" content="noindex, nofollow"'));
+});
+
+
+
+test("homepage loads the final theme contrast layer after all legacy styles", () => {
+  const html = read("index.html");
+  const contrast = read("study-vault-contrast.css");
+  assert.ok(html.includes('study-vault-contrast.css?v=20261229-1'));
+  assert.ok(html.indexOf("study-vault-contrast.css") > html.indexOf("study-vault-ui-repair.css"));
+  assert.ok(contrast.includes('data-site-mode="light"'));
+  assert.ok(contrast.includes('data-site-mode="dark"'));
+  assert.ok(contrast.includes('data-site-mode="midnight"'));
+  assert.ok(contrast.includes('--vault-ink:#172b22'));
+  assert.ok(contrast.includes('--vault-ink:#f2f7f3'));
+  assert.ok(contrast.includes('#mainContent :is(.text-gray-100'));
+  assert.ok(contrast.includes('::placeholder{color:var(--vault-muted)!important;opacity:1'));
+});
+
+test("service worker versions and precaches the theme contrast stylesheet", () => {
+  const sw = read("sw.js");
+  assert.ok(sw.includes("icse-masterclass-v1.26.0-theme-contrast"));
+  assert.ok(sw.includes("./study-vault-contrast.css"));
 });
