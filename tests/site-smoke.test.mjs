@@ -381,7 +381,7 @@ test("sitemap and service worker include the new editorial pages", () => {
   const sitemap = read("sitemap.xml");
   for (const path of ["blog/","faq.html","blog/icse-class-10-date-sheet-2027.html","blog/icse-class-10-study-plan.html","blog/how-to-use-icse-masterclass-study-vault.html"]) assert.ok(sitemap.includes(path));
   const sw = read("sw.js");
-  assert.ok(sw.includes("icse-masterclass-v1.25.0-ui-repair"));
+  assert.ok(sw.includes("icse-masterclass-v1.26.0-theme-contrast"));
   assert.ok(sw.includes("./blog/blog.css"));
   assert.ok(sw.includes("./faq.html"));
 });
